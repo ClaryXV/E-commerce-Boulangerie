@@ -212,6 +212,7 @@ header ul li a:hover::after{
     justify-content: center;
     flex-direction: column;
     align-items: center;
+    margin-top: 100px;
 }
 
 .contentMenu{
@@ -266,6 +267,37 @@ header ul li a:hover::after{
     text-align: center;
     margin-top: 10px;
 }
+
+/*-------------------------------------------SAVOIR FAIIRE */
+#savoirFaire{
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 100px;
+}
+
+.contentTexte h2 {
+  font-family: "Calibre Black", sans-serif;
+  text-transform: uppercase;
+  font-size: 35px;
+  margin-bottom: 25px;
+}
+
+.contentTexte p {
+    margin-right: 150px;
+}
+
+.imageSavoirFaire{
+    width: 400px;
+    border-radius: 10px;
+}
+
+.contentSavoirFaire{
+    display: flex;
+    width: 75%;
+}
+
 /* ------------------------------------------FOOTER */
 
 footer{
@@ -274,13 +306,38 @@ footer{
     justify-content: center;
     align-items: center;
     flex-direction: column;
-    padding-top: 20px;
+    padding-top: 50px;
     padding-bottom: 20px;
     border-top-left-radius: 25px;
     border-top-right-radius: 25px;
     background-color: #ffffff;
+    margin-top: 50px;
 }
 
 .imgFooter img {
     width: 150px;
 }
+
+.topFooter {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 250px;
+}
+
+.content-left .btn{
+    margin-top: 25px;
+}
+
+.footer-right a{
+    color: black;
+}
+.bottomFooter{
+    margin-top: 50px;
+}
+
+.footer-right ul li{
+    margin-bottom: 5px;
+}
+
