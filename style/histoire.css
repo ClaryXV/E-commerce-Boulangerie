@@ -1,0 +1,126 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap');
+*{
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    text-decoration: none;
+    font-family: "Manrope", sans-serif;
+}
+img{
+    width: 250px;
+}
+
+#slider {
+    max-width: 1280px;
+    margin: 30px auto;
+    padding: 0 20px;
+    display: flex;
+    justify-content: center;
+}
+
+.sliderContainer {
+    overflow: hidden;
+    border-radius: 25px
+}
+
+.sliderTrack {
+    display: flex;
+    transition: transform 0.5s ease;
+}
+
+#radio1:checked ~ /*regarde les balises voisines*/ .sliderContainer .sliderTrack {
+     transform: translateX(0%); /*décale la slide*/
+
+}
+#radio2:checked ~ .sliderContainer .sliderTrack {
+     transform: translateX(-100%); 
+}
+#radio3:checked ~ .sliderContainer .sliderTrack {
+     transform: translateX(-200%); 
+}
+#radio4:checked ~ .sliderContainer .sliderTrack {
+     transform: translateX(-300%); 
+}
+.slide {
+    position: relative;
+    min-width: 100%;
+    min-height: 600px;
+    background-color: #ead5da;
+    overflow: hidden;
+    border-radius: 20px;
+}
+
+
+.slide img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 20px;
+    
+}
+
+
+
+label {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background-color: #FAF0F2;
+    color: black;
+    font-size: 16px;
+    cursor: pointer;
+    user-select: none;
+    transition: all 0.2s ease;
+    font-size: 40px;
+    font-weight: 1000;
+}
+label:hover { 
+    background-color: black; 
+    color: #ffffff; 
+}
+
+.sliderContainer{
+    width: 50%;
+    
+
+}
+
+.menu{
+    width: 50%;
+}
+
+.date1, .date2, .date3, .date4{
+    margin-bottom: 5%;
+}
+
+.texte{
+    display: none;
+
+}
+
+#radio1:checked ~ /*regarde les balises voisines*/ .menu .date1 .texte {
+    margin-top: 5px;
+    display: flex;
+}
+#radio2:checked ~ /*regarde les balises voisines*/ .menu .date2 .texte {
+    display: flex;
+    margin-top: 5px;
+}
+#radio3:checked ~ /*regarde les balises voisines*/ .menu .date3 .texte {
+    display: flex;
+    margin-top: 5px;
+}
+#radio4:checked ~ /*regarde les balises voisines*/ .menu .date4 .texte {
+    display: flex;
+    margin-top: 5px;
+    
+}
+.texte{
+    font-size :20px;
+    font-weight: 200;
+}
