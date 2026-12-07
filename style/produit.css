@@ -1,99 +1,165 @@
-@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap');
-*{
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    text-decoration: none;
-    font-family: "Manrope", sans-serif;
+/* =========================================================
+   Page Produits
+   Se charge APRÈS styles.css : il fournit déjà le fond,
+   les polices, les couleurs, le header, le footer et les
+   cartes de catégories (.cardMenu).
+   Les cartes du haut sont des liens d'ancre (#id) vers
+   chaque catégorie : le défilement doux vient de styles.css.
+   ========================================================= */
+
+/* la page commence plus haut que l'accueil */
+#cardsMenu {
+    margin-top: 50px;
 }
 
-/* Curseur main sur les cartes cliquables */
-.contentMenu label.cardMenu {
-  cursor: pointer;
+#cardsMenu > h2 {
+    margin-bottom: 32px;
 }
 
-/* Mise en évidence de la catégorie active (optionnel, tu peux adapter) */
-#cat-boulangerie:checked ~ .contentMenu label[for="cat-boulangerie"] h3,
-#cat-patisserie:checked ~ .contentMenu label[for="cat-patisserie"] h3,
-#cat-restauration:checked ~ .contentMenu label[for="cat-restauration"] h3,
-#cat-chocolat:checked ~ .contentMenu label[for="cat-chocolat"] h3 {
-  text-decoration: underline;
-  font-weight: 700;
+/* ------------------------------------------ CARTES DE CATÉGORIES */
+.contentMenu {
+    margin-bottom: 40px;
 }
 
-/* Toutes les grilles de produits sont masquées par défaut */
+.cardMenu h3 {
+    transition: color 0.2s ease;
+}
+
+.cardMenu:hover h3,
+.cardMenu:focus-visible h3 {
+    color: #B02A55;
+}
+
+/* ------------------------------------------ UNE CATÉGORIE */
+.categorie {
+    margin-top: 80px;
+    scroll-margin-top: 30px; /* laisse un peu d'air en haut après le clic */
+}
+
+.enteteCategorie {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 28px;
+    padding-bottom: 16px;
+    border-bottom: 2px solid #2B1810;
+}
+
+#cardsMenu .titreCategorie {
+    font-size: clamp(1.6rem, 3vw, 2.3rem);
+    font-weight: 800;
+    text-align: left;
+}
+
+/* petit lien pour remonter aux catégories */
+.retourHaut {
+    flex: none;
+    padding: 8px 18px;
+    background-color: #FFFFFF;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 700;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.retourHaut:hover,
+.retourHaut:focus-visible {
+    background-color: #B02A55;
+    color: #FFFFFF;
+}
+
+/* ------------------------------------------ GRILLE DE PRODUITS */
 .grille-categorie {
-  display: none;
-  background-color: #FAF0F2;
-  padding: 28px 24px;
-  border-radius: 6px;
-  flex-wrap: wrap;
-  gap: 14px 8px;
-  justify-content: flex-start;
-  align-items: flex-end;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 28px;
 }
 
-/* Affichage uniquement de la catégorie sélectionnée */
-#cat-boulangerie:checked ~ .boulangerie_viennoiseries,
-#cat-patisserie:checked ~ .patisserie,
-#cat-restauration:checked ~ .restauration,
-#cat-chocolat:checked ~ .chocolat {
-  display: flex;
-  animation: apparition 0.3s ease;
+/* ------------------------------------------ UN PRODUIT */
+/* 5 par ligne */
+.produit {
+    flex: 0 0 calc((100% - 4 * 28px) / 5);
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden; /* l'image zoome dans la carte sans déborder */
+    background-color: #FFFFFF;
+    border-radius: 20px;
+    transition: transform 0.25s ease;
 }
 
-@keyframes apparition {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+.produit:hover {
+    transform: translateY(-4px);
 }
 
-/* 5 produits par ligne */
-.grille-categorie .produit {
-  flex: 0 0 calc((100% - 32px) / 5);
-  box-sizing: border-box;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
+.produit img {
+    width: 100%;
+    height: 170px;
+    object-fit: cover;
+    background-color: #EBD3CB;
+    transition: transform 0.6s ease;
 }
 
-.grille-categorie .produit img {
-  width: 175px;
-  height: 135px;
-  object-fit: fill;
-  margin-bottom: 10px;
-  display: block;
+.produit:hover img {
+    transform: scale(1.05);
 }
 
-.grille-categorie .produit .texte p {
-  font-size: 0.78rem;
-  color: #2b2b2b;
-  margin: 0;
+.produit .texte {
+    padding: 16px 14px 20px;
+    text-align: center;
 }
 
-@media (max-width: 992px) {
-  .grille-categorie .produit {
-    flex: 0 0 calc((100% - 16px) / 3);
-  }
+.produit .texte p {
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: #2B1810;
 }
 
-@media (max-width: 600px) {
-  .grille-categorie {
-    gap: 16px 8px;
-  }
+/* majuscule sur la première lettre de chaque nom */
+.produit .texte p::first-letter {
+    text-transform: uppercase;
+}
 
-  .grille-categorie .produit {
-    flex: 0 0 calc((100% - 8px) / 2);
-  }
+/* ------------------------------------------ TABLETTE */
+@media (max-width: 1000px) {
+    .categorie { margin-top: 64px; }
 
-  .grille-categorie .produit img {
-    width: 130px;
-    height: 105px;
-  }
+    .grille-categorie { gap: 22px; }
+
+    /* 3 par ligne */
+    .produit { flex-basis: calc((100% - 2 * 22px) / 3); }
+}
+
+/* ------------------------------------------ MOBILE */
+@media (max-width: 760px) {
+    .contentMenu { margin-bottom: 20px; }
+
+    /* catégories : 2 par ligne */
+    .cardMenu { flex: 0 0 calc(50% - 15px); }
+    .contentImage { height: 180px; }
+
+    .categorie { margin-top: 48px; }
+
+    .enteteCategorie { margin-bottom: 20px; }
+
+    .grille-categorie { gap: 16px; }
+
+    /* produits : 2 par ligne */
+    .produit { flex-basis: calc((100% - 16px) / 2); }
+    .produit img { height: 130px; }
+    .produit .texte { padding: 12px 10px 16px; }
+    .produit .texte p { font-size: 14px; }
+}
+
+/* ------------------------------------------ MOUVEMENT RÉDUIT */
+@media (prefers-reduced-motion: reduce) {
+    .produit,
+    .produit img,
+    .cardMenu h3,
+    .retourHaut {
+        transition: none;
+    }
 }

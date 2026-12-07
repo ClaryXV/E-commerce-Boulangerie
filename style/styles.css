@@ -1,115 +1,221 @@
-@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap');
-*{
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Manrope:wght@300..800&display=swap');
+
+/* =========================================================
+   Marignier Boulangerie
+
+   Couleurs utilisées :
+   fond du site ........ #FAF0F2
+   mie (teinte douce) .. #EBD3CB
+   blé ................. #F3DDAA
+   croûte (texte) ...... #2B1810
+   framboise (accent) .. #B02A55
+   gris (texte doux) ... #5C4A44
+
+   Largeur unique de la page : 1500px
+   Marges latérales : clamp(20px, 4vw, 40px)
+   ========================================================= */
+
+* {
     margin: 0;
     padding: 0;
+    box-sizing: border-box;
+}
+
+ul {
     list-style: none;
+}
+
+a {
+    color: inherit;
     text-decoration: none;
-    font-family: "Manrope", sans-serif;
 }
 
+img {
+    display: block;
+    max-width: 100%;
+}
 
-body{
+html {
+    scroll-behavior: smooth;
+}
+
+body {
     background-color: #FAF0F2;
+    color: #2B1810;
+    font-family: "Manrope", sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
 }
 
-header{
-    width: 100%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-direction: row;
-    padding-top: 20px;
-    border-bottom-left-radius: 25px;
-    border-bottom-right-radius: 25px;
-    background-color: #ffffff;
-}
-.headerLeft ul, .headerRight ul {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-.headerContent{
-    display: flex;
-    justify-content: center;
-    align-items: center;
+h1,
+h2,
+h3 {
+    font-family: "Bricolage Grotesque", "Manrope", sans-serif;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
 }
 
-header .headerContent img {
-    width: 150px;
+.srOnly {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+a:focus-visible,
+.slideNav label:focus-visible {
+    outline: 3px solid #B02A55;
+    outline-offset: 3px;
+}
+
+/* ------------------------------------------ BOUTONS */
+.btn {
+    display: inline-block;
+    padding: 14px 28px;
+    background-color: #2B1810;
+    color: #FAF0F2;
+    border-radius: 30px;
+    font-weight: 700;
+    font-size: 16px;
+    line-height: 1.2;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.btn:hover {
+    background-color: #B02A55;
+    transform: translateY(-2px);
+}
+
+/* ------------------------------------------ HEADER */
+header {
+    padding: 22px 20px;
+}
+
+.headerContent {
+    max-width: 1500px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+}
+.headerLeft,
+.headerRight {
+    flex: 1 1 0;
+    min-width: 0;
+}
+
+.headerLeft ul {
+    justify-content: flex-end;
+}
+
+.headerRight ul {
+    justify-content: flex-start;
 }
 
 #logoLien {
-    margin: 0 40px 0 40px;
+    flex: none;
 }
 
-header ul li:not(:last-child){
-    margin-right: 70px;
+#logoLien img {
+    width: 130px;
 }
 
-header ul li a {
-    color: black;
-    text-transform: uppercase;
-    font-weight: bold;
+header nav ul {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px 40px;
+}
+
+header nav a {
     position: relative;
-    padding-bottom: 5px;
+    padding: 6px 0;
+    font-weight: 600;
+    font-size: 18px;
 }
 
-header ul li {
-    transition: all 0.2s ease;
-}
-
-
-header ul li a::after {
+header nav a:not(.navCta)::after {
     content: "";
     position: absolute;
     left: 0;
     bottom: 0;
-    width: 0%;
+    width: 0;
     height: 2px;
-    background-color: black;
+    background-color: #B02A55;
     transition: width 0.25s ease;
 }
-header ul li a:hover::after{
+
+header nav a:not(.navCta):hover::after,
+header nav a:not(.navCta):focus-visible::after {
     width: 100%;
 }
-/* ---------------------------------------CSS CAROUSEL */
+
+.navCta {
+    padding: 12px 26px;
+    background-color: #B02A55;
+    color: #FFFFFF;
+    border-radius: 999px;
+    font-size: 18px;
+    transition: background-color 0.2s ease;
+}
+
+.navCta:hover {
+    background-color: #2B1810;
+}
+
+/* ------------------------------------------ CARROUSEL */
 #slider {
-    max-width: 1280px;
-    margin: 30px auto;
-    padding: 0 20px;
+    position: relative;
+    max-width: 1500px;
+    margin: 10px auto 0;
+    padding: 0 clamp(20px, 4vw, 40px);
+}
+
+#slider:has(input:focus-visible) .sliderContainer {
+    outline: 3px solid #B02A55;
+    outline-offset: 4px;
 }
 
 .sliderContainer {
     overflow: hidden;
-    border-radius: 25px
+    border-radius: 36px;
 }
 
 .sliderTrack {
     display: flex;
-    transition: transform 0.5s ease;
+    transition: transform 0.6s cubic-bezier(.65, .05, .25, 1);
 }
 
-#radio1:checked ~ /*regarde les balises voisines*/ .sliderContainer .sliderTrack {
-     transform: translateX(0%); /*décale la slide*/
+/* ~ regarde les balises voisines pour décaler la slide */
+#radio1:checked~.sliderContainer .sliderTrack {
+    transform: translateX(0%);
 }
-#radio2:checked ~ .sliderContainer .sliderTrack {
-     transform: translateX(-100%); 
+
+#radio2:checked~.sliderContainer .sliderTrack {
+    transform: translateX(-100%);
 }
-#radio3:checked ~ .sliderContainer .sliderTrack {
-     transform: translateX(-200%); 
+
+#radio3:checked~.sliderContainer .sliderTrack {
+    transform: translateX(-200%);
 }
 
 .slide {
     position: relative;
     min-width: 100%;
     min-height: 600px;
-    background-color: #ead5da;
     overflow: hidden;
+    background-color: #EBD3CB;
 }
 
-.slide img {
+.slideImage {
     position: absolute;
     inset: 0;
+}
+
+.slideImage img {
     width: 100%;
     height: 100%;
     object-fit: cover;
@@ -117,227 +223,418 @@ header ul li a:hover::after{
 
 .slideCard {
     position: absolute;
+    z-index: 1;
     left: 30px;
     bottom: 30px;
     max-width: 400px;
     padding: 28px;
-    background-color: #ffffff;
+    background-color: #FFFFFF;
     border-radius: 25px;
 }
 
 .slideTag {
     display: inline-block;
-    margin-bottom: 14px;
+    margin-bottom: 22px;
     padding: 6px 14px;
     background-color: #FAF0F2;
     border-radius: 999px;
-    font-size: 12px;
+    font-size: 14px;
     font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    color: black;
 }
 
 .slideCard h2 {
     font-size: 26px;
     font-weight: 800;
     line-height: 1.2;
-    color: black;
 }
 
 .slideCard p {
     margin: 10px 0 22px;
     font-size: 15px;
     line-height: 1.5;
-    color: #4a4a4a;
-}
-
-.btn {
-    display: inline-block;
-    padding: 13px 26px;
-    background-color: black;
-    color: #ffffff;
-    border-radius: 999px;
-    font-size: 13px;
-    font-weight: 700;
-    text-transform: uppercase;
-    transition: all 0.2s ease;
-}
-.btn:hover { 
-    transform: scale(1.03); 
+    color: #5C4A44;
 }
 
 .slideNav {
     position: absolute;
+    z-index: 1;
     right: 30px;
     bottom: 30px;
     display: flex;
     align-items: center;
     gap: 14px;
     padding: 8px 10px;
-    background-color: #ffffff;
+    background-color: #FFFFFF;
     border-radius: 999px;
 }
 
 .slideNav span {
-    font-size: 13px;
+    min-width: 46px;
+    text-align: center;
     font-weight: 700;
-    color: black;
+    font-size: 14px;
 }
 
 .slideNav label {
     display: flex;
     justify-content: center;
     align-items: center;
-    width: 38px;
-    height: 38px;
-    border-radius: 50%;
+    width: 44px;
+    height: 44px;
     background-color: #FAF0F2;
-    color: black;
+    border-radius: 50%;
     font-size: 16px;
     cursor: pointer;
     user-select: none;
-    transition: all 0.2s ease;
-}
-.slideNav label:hover { 
-    background-color: black; 
-    color: #ffffff; 
-}
-/* ------------------------------------------CARDS MENU ACCUEIL */
-
-#cardsMenu{
-    width: 100%;
-    position: relative;
-    display: flex;
-    justify-content: center;
-    flex-direction: column;
-    align-items: center;
-    margin-top: 100px;
+    transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-.contentMenu{
-    width: 100%;
-    display: flex;
-    flex-direction: row;
-    justify-content: center;
-    align-items: center;
-    gap: 50px;
+.slideNav label:hover {
+    background-color: #2B1810;
+    color: #FAF0F2;
 }
 
-.cardMenu{
-    height: 350px;
-    width: 250px;
+/* ------------------------------------------ PRODUITS */
+#cardsMenu {
+    max-width: 1500px;
+    margin: 120px auto 0;
+    padding: 0px 20px;
+}
+
+#cardsMenu h2,
+.contentTexte h2 {
+    font-size: 2rem;
+    font-weight: 800;
+}
+
+#cardsMenu h2 {
+    margin-bottom: 40px;
+    text-align: center;
+}
+
+.contentMenu {
     display: flex;
+    flex-wrap: nowrap;
+    /* tout sur la même ligne */
     justify-content: center;
-    flex-direction: column;
-    align-items: center;
+    gap: 40px;
+}
+
+.cardMenu {
+    display: block;
+    flex: 0 1 250px;
+    min-width: 0;
+}
+
+.contentImage {
     overflow: hidden;
+    /* empêche l'image de dépasser lors du zoom */
+    height: 280px;
     border-radius: 10px;
+    background-color: #EBD3CB;
 }
 
-.contentImage{
-    width: 100%;
-    height: 80%;
-    overflow: hidden; /* empeche l'image de dépasser lors du zoom */
-    border-radius: 10px;
-}
-
-.cardMenu img{
+.cardMenu img {
     width: 100%;
     height: 100%;
-    border-radius: 10px;
-    position: relative;
     object-fit: cover;
-    transition: all 0.5s ease;
+    transition: transform 0.6s ease;
 }
 
-.cardMenu img:hover{
-    transform: scale(1.05);
+.cardMenu:hover img {
+    transform: scale(1.06);
 }
 
-#cardsMenu h2{
-    font-family: "Calibre Black", sans-serif;
-    text-transform: uppercase;
-    font-size: 35px;
-    margin-bottom: 25px;
-}
-
-.cardMenu h3{
-    color: black;
+.cardMenu h3 {
+    margin-top: 12px;
+    font-family: "Manrope", sans-serif;
+    font-size: 16px;
+    font-weight: 700;
     text-align: center;
-    margin-top: 10px;
+    letter-spacing: 0;
 }
 
-/*-------------------------------------------SAVOIR FAIIRE */
-#savoirFaire{
-    width: 100%;
+/* ------------------------------------------ SAVOIR-FAIRE */
+#savoirFaire {
+    max-width: 1500px;
+    margin: 140px auto 0;
+    padding: 0 20px;
+}
+
+.contentSavoirFaire {
     display: flex;
-    justify-content: center;
     align-items: center;
-    margin-top: 100px;
+    gap: 80px;
+}
+
+.contentImg {
+    flex: 0 0 480px;
+}
+
+.imageSavoirFaire {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border-radius: 28px;
+}
+
+.contentTexte {
+    flex: 1 1 0;
+    min-width: 0;
 }
 
 .contentTexte h2 {
-  font-family: "Calibre Black", sans-serif;
-  text-transform: uppercase;
-  font-size: 35px;
-  margin-bottom: 25px;
+    margin-bottom: 28px;
 }
 
 .contentTexte p {
-    margin-right: 150px;
+    max-width: 58ch;
+    font-size: 17px;
+    line-height: 1.8;
+    color: #5C4A44;
 }
 
-.imageSavoirFaire{
-    width: 400px;
-    border-radius: 10px;
+.contentTexte p+p {
+    margin-top: 18px;
 }
 
-.contentSavoirFaire{
+.engagementsList {
     display: flex;
-    width: 75%;
+    gap: 40px;
+    margin-top: 80px;
 }
 
-/* ------------------------------------------FOOTER */
-
-footer{
-    width: 100%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-direction: column;
-    padding-top: 50px;
-    padding-bottom: 20px;
-    border-top-left-radius: 25px;
-    border-top-right-radius: 25px;
-    background-color: #ffffff;
-    margin-top: 50px;
+.engagementsList li {
+    flex: 1 1 0;
+    padding-top: 22px;
+    border-top: 2px solid #2B1810;
 }
 
-.imgFooter img {
-    width: 150px;
+.engagementsList h3 {
+    margin-bottom: 8px;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.engagementsList p {
+    font-size: 15px;
+    color: #5C4A44;
+}
+
+/* ------------------------------------------ PIED DE PAGE */
+footer {
+    margin-top: 140px;
+    padding: 70px 20px 24px;
+    background-color: #2B1810;
+    color: #FAF0F2;
+    border-top-left-radius: 36px;
+    border-top-right-radius: 36px;
+    overflow: hidden;
 }
 
 .topFooter {
+    max-width: 1500px;
+    margin: 0 auto;
     display: flex;
-    flex-direction: row;
-    align-items: center;
-    justify-content: center;
-    gap: 250px;
+    gap: 48px;
 }
 
-.content-left .btn{
-    margin-top: 25px;
+.footerAbout {
+    flex: 1.4 1 0;
 }
 
-.footer-right a{
-    color: black;
-}
-.bottomFooter{
-    margin-top: 50px;
+.footerAddress {
+    flex: 1 1 0;
 }
 
-.footer-right ul li{
-    margin-bottom: 5px;
+.footer-right {
+    flex: 1 1 0;
 }
 
+footer h2 {
+    margin-bottom: 14px;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 0;
+}
+
+footer p,
+footer address {
+    font-style: normal;
+    font-size: 15px;
+    color: #E2CFC8;
+}
+
+.footerAbout p {
+    max-width: 32ch;
+}
+
+.footerAbout .btn {
+    margin-top: 24px;
+    background-color: #FAF0F2;
+    color: #2B1810;
+}
+
+.footerAddress p+p {
+    margin-top: 14px;
+}
+
+.footer-right li+li {
+    margin-top: 8px;
+}
+
+.footer-right a {
+    font-size: 15px;
+    color: #E2CFC8;
+    background-size: 0% 2px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: background-size 0.25s ease, color 0.2s ease;
+}
+
+.footer-right a:hover {
+    background-size: 100% 2px;
+}
+
+.bottomFooter {
+    max-width: 1500px;
+    margin: 64px auto 0;
+    padding-top: 20px;
+    border-top: 1px solid rgba(250, 240, 242, 0.2);
+    font-size: 13px;
+}
+
+/* ------------------------------------------ TABLETTE */
+@media (max-width: 1000px) {
+    .headerContent {
+        gap: 24px;
+    }
+
+    header nav ul {
+        gap: 8px 22px;
+    }
+
+    header nav a,
+    .navCta {
+        font-size: 16px;
+    }
+
+    #logoLien img {
+        width: 110px;
+    }
+
+    .contentMenu {
+        flex-wrap: wrap;
+        gap: 40px 30px;
+    }
+
+    .cardMenu {
+        flex: 0 0 220px;
+    }
+
+    .contentSavoirFaire {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 40px;
+    }
+
+    .contentImg {
+        flex: none;
+        width: 100%;
+        max-width: 420px;
+    }
+
+    .imageSavoirFaire {
+        aspect-ratio: 4 / 3;
+    }
+
+    .topFooter {
+        flex-wrap: wrap;
+    }
+
+    .footerAbout {
+        flex: 1 1 100%;
+    }
+
+    .footerAddress,
+    .footer-right {
+        flex: 1 1 40%;
+    }
+}
+
+/* ------------------------------------------ MOBILE */
+@media (max-width: 760px) {
+
+    /* le logo passe au-dessus, les liens en dessous */
+    .headerContent {
+        flex-direction: column;
+        gap: 14px;
+    }
+
+    #logoLien {
+        order: -1;
+    }
+
+    .headerLeft,
+    .headerRight {
+        flex: none;
+    }
+
+    .headerLeft ul,
+    .headerRight ul {
+        justify-content: center;
+        gap: 6px 22px;
+    }
+
+    .slide {
+        min-height: 520px;
+    }
+
+    .slideCard {
+        left: 16px;
+        right: 16px;
+        bottom: 80px;
+        max-width: none;
+        padding: 20px;
+    }
+
+    .slideCard h2 {
+        font-size: 21px;
+    }
+
+    .slideNav {
+        right: 16px;
+        bottom: 16px;
+    }
+
+    #cardsMenu {
+        margin-top: 90px;
+    }
+
+    #savoirFaire {
+        margin-top: 100px;
+    }
+
+    .engagementsList {
+        flex-direction: column;
+        gap: 28px;
+        margin-top: 56px;
+    }
+
+    .topFooter {
+        flex-direction: column;
+    }
+}
+
+/* ------------------------------------------ MOUVEMENT RÉDUIT pour les bugs */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .sliderTrack,
+    .cardMenu img,
+    .btn {
+        transition: none;
+    }
+}

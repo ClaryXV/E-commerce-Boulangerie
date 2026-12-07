@@ -1,0 +1,150 @@
+/* =========================================================
+   Page Contact
+   Se charge APRÈS styles.css : il fournit déjà le fond,
+   les polices, les couleurs, le header, le footer et .btn.
+   ========================================================= */
+
+.contact {
+    max-width: 1500px;
+    margin: 50px auto 0;
+    padding: 0 clamp(20px, 4vw, 40px);
+    display: flex;
+    align-items: flex-start;
+    gap: 60px;
+}
+
+/* ------------------------------------------ COLONNE GAUCHE */
+.contentLeft {
+    flex: 0 0 38%;
+    min-width: 0;
+}
+
+.contentLeft h1 {
+    margin-bottom: 20px;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 800;
+}
+
+.intro {
+    max-width: 42ch;
+    margin-bottom: 36px;
+    font-size: 17px;
+    line-height: 1.8;
+    color: #5C4A44;
+}
+
+.adress {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.adress address {
+    padding: 22px 26px;
+    font-style: normal;
+    background-color: #FFFFFF;
+    border-radius: 24px;
+    border-left: 6px solid #B02A55;
+}
+
+.adress h2 {
+    margin-bottom: 8px;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 0;
+}
+
+.adress p {
+    font-size: 16px;
+    line-height: 1.6;
+    color: #5C4A44;
+}
+
+/* ------------------------------------------ FORMULAIRE */
+.contentRight {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: clamp(24px, 4vw, 48px);
+    background-color: #FFFFFF;
+    border-radius: 36px;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.row {
+    display: flex;
+    gap: 20px;
+}
+
+.field {
+    flex: 1 1 0;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.field label {
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.field input,
+.field select,
+.field textarea {
+    width: 100%;
+    padding: 14px 18px;
+    font-family: inherit;
+    font-size: 16px;
+    color: #2B1810;
+    background-color: #FAF0F2;
+    border: 2px solid transparent;
+    border-radius: 16px;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.field textarea {
+    resize: vertical;
+    min-height: 140px;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+    outline: none;
+    background-color: #FFFFFF;
+    border-color: #B02A55;
+}
+
+form .btn {
+    align-self: flex-start;
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+/* ------------------------------------------ TABLETTE */
+@media (max-width: 1000px) {
+    .contact { gap: 36px; }
+    .contentLeft { flex-basis: 40%; }
+}
+
+/* ------------------------------------------ MOBILE */
+@media (max-width: 760px) {
+    .contact {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 32px;
+        margin-top: 30px;
+    }
+
+    .contentLeft { flex: none; }
+
+    .row { flex-direction: column; }
+
+    form .btn { align-self: stretch; text-align: center; }
+}

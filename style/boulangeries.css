@@ -1,132 +1,136 @@
-@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap');
+/* =========================================================
+   Page Boulangeries
+   À charger après styles.css (header, footer, boutons, polices)
+   Même largeur de page (1500px) et mêmes marges que l'accueil
+   ========================================================= */
 
-* {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    text-decoration: none;
-    font-family: "Manrope", sans-serif;
+/* page courante dans le menu : soulignement permanent */
+header nav a[aria-current="page"]::after {
+    width: 100%;
 }
 
-body {
-    background-color: #FAF0F2;
-    font-family: Verdana, Arial, Helvetica, sans-serif;
-    font-size: 100%;
-}
-
+/* ------------------------------------------ CARTE */
 #map {
     position: relative;
-    /* Sert de repère pour l'élément en absolute */
+    max-width: 1500px;
+    margin: 10px auto 0;
+    padding: 0 clamp(20px, 4vw, 40px);
 }
 
 .mapImg {
     width: 100%;
-    display: block;
-    /* Évite un petit espace blanc sous l'image */
+    height: 700px;
+    object-fit: cover; /* évite que l'image soit déformée */
+    border-radius: 36px;
 }
 
+/* ------------------------------------------ CARTE FLOTTANTE DES ADRESSES */
 .adressSection {
     position: absolute;
-    top: 25%;
-    right: 200px;
     z-index: 10;
-    /* Garantit que le bloc passe au-dessus de l'image */
-    background-color: white;
-    /* Optionnel : pour que le texte soit lisible sur la carte */
-    padding: 20px;
-}
-
-/* Conteneur principal de la map */
-#map {
-    position: relative;
-    width: 100%;
-    overflow: hidden;
-}
-
-.mapImg {
-    width: 100%;
-    height: 800px; /* Ajuste la hauteur selon tes besoins */
-    object-fit: cover; /* Évite que l'image ne soit déformée */
-    display: block;
-}
-
-/* Carte flottante des adresses */
-.adressSection {
-    position: absolute;
     top: 50%;
-    right: 6%;
-    transform: translateY(-50%); /* Centre parfaitement la carte verticalement */
-    z-index: 10;
-    background-color: #FFFFFF;
-    padding: 35px 40px;
-    border-radius: 16px;
-    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
-    max-width: 520px;
+    right: calc(clamp(20px, 4vw, 40px) + 30px);
+    transform: translateY(-50%);
     width: 90%;
+    max-width: 520px;
+    padding: 35px 40px;
+    background-color: #FFFFFF;
+    border-radius: 25px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
 }
 
-/* Titre principal "Nos adresses" */
-.adressContent h2 {
-    font-size: 1.8rem;
-    font-weight: 800;
-    color: #2C1E16; /* Brun très foncé, plus doux que le noir pur */
+.adressContent h1 {
     margin-bottom: 25px;
     padding-bottom: 12px;
     border-bottom: 2px solid #FAF0F2;
+    font-size: 2rem;
+    font-weight: 800;
 }
 
-/* Liste des boulangeries */
 .adressText {
     display: flex;
     flex-direction: column;
-    gap: 20px;
+    gap: 16px;
 }
 
-/* Chaque bloc boulangerie (.b1 et .b2) */
-.b1, .b2 {
+/* un bloc par boulangerie */
+.b1,
+.b2 {
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
     gap: 15px;
     padding: 16px;
-    background-color: #FAF0F2; /* Rappel du fond de ton site */
+    background-color: #FAF0F2;
     border-radius: 12px;
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.b1:hover, .b2:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 6px 15px rgba(44, 30, 22, 0.06);
-}
-
-/* Nom de la boulangerie */
-.contentLeft h3 {
-    font-size: 1rem;
-    font-weight: 700;
-    color: #8C4A27; /* Ton chaud évoquant la croûte de pain */
+.contentLeft h2 {
     margin-bottom: 6px;
-    letter-spacing: 0.3px;
+    font-family: "Manrope", sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0;
+    color: #B02A55;
 }
 
-/* Rue et code postal */
+.description {
+    font-style: normal;
+}
+
 .description p {
-    font-size: 0.9rem;
-    color: #4A4A4A;
-    line-height: 1.4;
+    font-size: 15px;
+    line-height: 1.5;
+    color: #5C4A44;
 }
 
-/* Badge des horaires (note: j'ai ciblé tes deux classes .horaires et .horaire) */
+/* pastille des horaires */
 .contentRight {
-    flex-shrink: 0; /* Empêche les horaires de s'écraser */
+    flex-shrink: 0; /* empêche les horaires de s'écraser */
 }
 
-.horaires, .horaire {
-    font-size: 0.8rem;
-    font-weight: 600;
-    color: #2C1E16;
+.horaires {
+    padding: 6px 14px;
     background-color: #FFFFFF;
-    padding: 6px 12px;
-    border-radius: 20px;
-    border: 1px solid #E6D5D8;
+    border: 1px solid #EBD3CB;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #2B1810;
     white-space: nowrap;
+}
+
+/* ------------------------------------------ TABLETTE */
+@media (max-width: 1000px) {
+    .adressSection {
+        right: calc(clamp(20px, 4vw, 40px) + 16px);
+    }
+}
+
+/* ------------------------------------------ MOBILE */
+@media (max-width: 760px) {
+    .mapImg {
+        height: 360px;
+        border-radius: 25px;
+    }
+
+    /* la carte des adresses passe sous l'image, en chevauchement */
+    .adressSection {
+        position: relative;
+        top: auto;
+        right: auto;
+        transform: none;
+        width: auto;
+        max-width: none;
+        margin: -90px 12px 0;
+        padding: 24px 20px;
+    }
+
+    .adressContent h1 { font-size: 1.6rem; }
+
+    .b1,
+    .b2 {
+        flex-direction: column;
+        gap: 10px;
+    }
 }

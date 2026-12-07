@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Boulangerie</title>
+    <title>Marignier Boulangerie, Le Mans</title>
     <link rel="shortcut icon" href="img/logo.png" type="image/x-icon">
     <link rel="stylesheet" href="style/styles.css">
 </head>
@@ -12,190 +12,183 @@
 <body>
     <header>
         <div class="headerContent">
-            <div class="headerLeft">
+            <nav class="headerLeft" aria-label="Navigation principale">
                 <ul>
-                    <li><a href="produits.html">produits</a></li>
-                    <li><a href="boulangeries.html">boulangeries</a></li>
-                    <li><a href="engagements.html">engagements</a></li>
+                    <li><a href="produits.html">Produits</a></li>
+                    <li><a href="boulangeries.html">Boulangeries</a></li>
+                    <li><a href="engagements.html">Engagements</a></li>
                 </ul>
-            </div>
-            <a id="logoLien" href="index.html"> <img src="img/logo.png" alt="Logo de notre boulangerie MARIGNIER"></a>
-            <div class="headerRight">
+            </nav>
+
+            <a id="logoLien" href="index.html"><img src="img/logo.png" alt="Logo de la boulangerie Marignier"></a>
+
+            <nav class="headerRight" aria-label="Navigation secondaire">
                 <ul>
                     <li><a href="histoire.html">Notre histoire</a></li>
-                    <li><a href="actu.html">Suivre l'actu</a></li>
-                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="actu.html">Actualités</a></li>
+                    <li><a class="navCta" href="contact.html">Contact</a></li>
                 </ul>
-            </div>
+            </nav>
         </div>
     </header>
 
-    <section id="slider">
-        <!-- btn radio invisibles qui mémorisent la slide active -->
-        <input type="radio" name="slider" id="radio1" checked hidden>
-        <input type="radio" name="slider" id="radio2" hidden>
-        <input type="radio" name="slider" id="radio3" hidden>
+    <main>
+        <h1 class="srOnly">Marignier Boulangerie, boulangerie artisanale au Mans</h1>
 
-        <div class="sliderContainer">
-            <div class="sliderTrack">
+        <section id="slider" aria-label="Offres du moment">
+            <!-- boutons radio invisibles qui mémorisent la slide active -->
+            <input class="srOnly" type="radio" name="slider" id="radio1" checked aria-label="Slide 1">
+            <input class="srOnly" type="radio" name="slider" id="radio2" aria-label="Slide 2">
+            <input class="srOnly" type="radio" name="slider" id="radio3" aria-label="Slide 3">
 
-                <article class="slide" id="promo1">
-                    <img src="img/croissant.jpg" alt="Viennoiseries et café sur un plateau">
-                    <div class="slideCard">
-                        <span class="slideTag">Petit-déjeuner</span>
-                        <h2>Le duo croissant + café à 3,50 €</h2>
-                        <p>Chaque matin avant 10h, dans toutes nos boulangeries.</p>
-                        <a class="btn" href="produits.html">Voir les produits</a>
-                    </div>
-                    <nav class="slideNav">
-                        <label for="radio3">&#8592;</label>
-                        <span>1 / 3</span>
-                        <label for="radio2">&#8594;</label>
-                    </nav>
-                </article>
+            <div class="sliderContainer">
+                <div class="sliderTrack">
 
-                <article class="slide" id="promo2">
-                    <img src="img/buche.jpg" alt="Notre buche de Noël">
-                    <div class="slideCard">
-                        <span class="slideTag">Saison</span>
-                        <h2>Notre bûche est de retour</h2>
-                        <p>Faite maison, à réserver dès maintenant.</p>
-                        <a class="btn" href="contact.html">Réserver</a>
-                    </div>
-                    <nav class="slideNav">
-                        <label for="radio1">&#8592;</label>
-                        <span>2 / 3</span>
-                        <label for="radio3">&#8594;</label>
-                    </nav>
-                </article>
+                    <article class="slide" id="promo1">
+                        <div class="slideCard">
+                            <span class="slideTag">Petit-déjeuner</span>
+                            <h2>Croissant + café, 3,50&nbsp;€</h2>
+                            <p>Chaque matin avant 10h, dans toutes nos boulangeries.</p>
+                            <a class="btn" href="produits.html">Voir les produits</a>
+                        </div>
+                        <div class="slideImage">
+                            <img src="img/croissant.jpg" alt="Viennoiseries et café sur un plateau">
+                        </div>
+                        <nav class="slideNav" aria-label="Changer de slide">
+                            <label for="radio3" aria-label="Slide précédente">&#8592;</label>
+                            <span>1 / 3</span>
+                            <label for="radio2" aria-label="Slide suivante">&#8594;</label>
+                        </nav>
+                    </article>
 
-                <article class="slide" id="promo3">
-                    <img src="img/pain.jpg" alt="Pains artisanaux sortant du four">
-                    <div class="slideCard">
-                        <span class="slideTag">Notre savoir-faire</span>
-                        <h2>Pétri, façonné, cuit sur place</h2>
-                        <p>Découvre comment on fait notre pain, du levain au four.</p>
-                        <a class="btn" href="engagements.html">Nos engagements</a>
-                    </div>
-                    <nav class="slideNav">
-                        <label for="radio2">&#8592;</label>
-                        <span>3 / 3</span>
-                        <label for="radio1">&#8594;</label>
-                    </nav>
-                </article>
+                    <article class="slide" id="promo2">
+                        <div class="slideCard">
+                            <span class="slideTag">Saison</span>
+                            <h2>Notre bûche de Noël est de retour</h2>
+                            <p>Faite maison, à réserver dès maintenant.</p>
+                            <a class="btn" href="contact.html">Réserver ma bûche</a>
+                        </div>
+                        <div class="slideImage">
+                            <img src="img/buche.jpg" alt="Notre bûche de Noël">
+                        </div>
+                        <nav class="slideNav" aria-label="Changer de slide">
+                            <label for="radio1" aria-label="Slide précédente">&#8592;</label>
+                            <span>2 / 3</span>
+                            <label for="radio3" aria-label="Slide suivante">&#8594;</label>
+                        </nav>
+                    </article>
 
+                    <article class="slide" id="promo3">
+                        <div class="slideCard">
+                            <span class="slideTag">Notre savoir-faire</span>
+                            <h2>Pétri, façonné, cuit sur place</h2>
+                            <p>Découvre comment on fait notre pain, du levain au four.</p>
+                            <a class="btn" href="engagements.html">Nos engagements</a>
+                        </div>
+                        <div class="slideImage">
+                            <img src="img/pain.jpg" alt="Pains artisanaux sortant du four">
+                        </div>
+                        <nav class="slideNav" aria-label="Changer de slide">
+                            <label for="radio2" aria-label="Slide précédente">&#8592;</label>
+                            <span>3 / 3</span>
+                            <label for="radio1" aria-label="Slide suivante">&#8594;</label>
+                        </nav>
+                    </article>
+
+                </div>
             </div>
-        </div>
-    </section>
+        </section>
 
+        <section id="cardsMenu">
+            <h2>Découvrez nos produits</h2>
 
-    <section id="cardsMenu">
-        <h2>
-            Découvrez nos produits
-        </h2>
-
-        <div class="contentMenu">
-            <a class="cardMenu" href="produits.html">
-                <div class="contentImage">
-                    <img src="img/Viennoiseries.jpg" alt="Photo Boulangerie/Vienoiseries">
-                </div>
-                <h3>
-                    Boulangerie/Vienoiseries
-                </h3>
-            </a>
-            <a class="cardMenu" href="produits.html">
-                <div class="contentImage">
-                    <img src="img/patisserie.jpg" alt="Photo Pâtisserie">
-                </div>
-                <h3>
-                    Pâtisserie
-                </h3>
-            </a>
-            <a class="cardMenu" href="produits.html">
-                <div class="contentImage">
-                    <img src="img/restauration.jpg" alt="Photo Restauration">
-                </div>
-                <h3>
-                    Restauration
-                </h3>
-            </a>
-            <a class="cardMenu" href="produits.html">
-                <div class="contentImage">
-                    <img src="img/chocolat.jpg" alt="Photo de chocolats">
-                </div>
-                <h3>
-                    Chocolats
-                </h3>
-            </a>
-            <a class="cardMenu" href="produits.html">
-                <div class="contentImage">
-                    <img src="img/commande.jpg" alt="Photo de commandes">
-                </div>
-                <h3>
-                    Commander
-                </h3>
-            </a>
-        </div>
-
-    </section>
-
-    <section id="savoirFaire">
-
-        <div class="contentSavoirFaire">
-            <div class="contentTexte">
-
-                <h2>
-                    NOTRE SAVOIR FAIRE
-                </h2>
-                <p>
-                    Chez les Marignier, la boulangerie est avant tout une histoire de passion, de patience et de transmission.
-                    Chaque nuit, alors que la ville dort encore, notre fournil s'éveille pour pétrir, façonner et cuire
-                    nos pains et viennoiseries dans le respect des gestes artisanaux.
-
-                    Nous sélectionnons rigoureusement nos matières premières auprès de meuniers et producteurs locaux :
-                    des farines françaises de caractère, un levain naturel entretenu avec soin et du beurre AOP pour le
-                    feuilletage. Sans additifs ni conservateurs, nos créations prennent le temps de lever lentement pour
-                    développer des arômes uniques, une mie alvéolée et une croûte dorée à souhait. </p>
+            <div class="contentMenu">
+                <a class="cardMenu" href="produits.html#boulangerie">
+                    <div class="contentImage">
+                        <img src="img/Viennoiseries.jpg" alt="Pains et viennoiseries">
+                    </div>
+                    <h3>Boulangerie et viennoiseries</h3>
+                </a>
+                <a class="cardMenu" href="produits.html#patisserie">
+                    <div class="contentImage">
+                        <img src="img/patisserie.jpg" alt="Pâtisseries">
+                    </div>
+                    <h3>Pâtisserie</h3>
+                </a>
+                <a class="cardMenu" href="produits.html#restauration">
+                    <div class="contentImage">
+                        <img src="img/restauration.jpg" alt="Restauration">
+                    </div>
+                    <h3>Restauration</h3>
+                </a>
+                <a class="cardMenu" href="produits.html#chocolats">
+                    <div class="contentImage">
+                        <img src="img/chocolat.jpg" alt="Chocolats">
+                    </div>
+                    <h3>Chocolats</h3>
+                </a>
+                <a class="cardMenu" href="contact.html">
+                    <div class="contentImage">
+                        <img src="img/commande.jpg" alt="Commandes">
+                    </div>
+                    <h3>Commander</h3>
+                </a>
             </div>
-            <div class="contentImg">
-                <img class="imageSavoirFaire" src="img/savoirFaire.jpg"
-                    alt="Notre savoir faire illustré par un boulanger pêtrissant le pain.">
+        </section>
+
+        <section id="savoirFaire">
+            <div class="contentSavoirFaire">
+                <div class="contentImg">
+                    <img class="imageSavoirFaire" src="img/savoirFaire.jpg"
+                        alt="Un boulanger pétrissant le pain">
+                </div>
+                <div class="contentTexte">
+                    <h2>Notre savoir-faire</h2>
+                    <p>
+                        Chez les Marignier, la boulangerie est avant tout une histoire de passion, de patience et de
+                        transmission. Chaque nuit, alors que la ville dort encore, notre fournil s'éveille pour
+                        pétrir, façonner et cuire nos pains et viennoiseries dans le respect des gestes artisanaux.
+                    </p>
+                    <p>
+                        Nos créations prennent le temps de lever lentement pour développer des arômes uniques, une
+                        mie alvéolée et une croûte dorée à souhait.
+                    </p>
+                </div>
             </div>
-        </div>
-
-    </section>
-
+        </section>
+    </main>
 
     <footer class="footer">
+
         <div class="topFooter">
-            <div class="footer-left">
-                <div class="imgFooter">
-                    <img src="img/logo.png" alt="Logo de notre boulangerie MARIGNIER">
-                </div>
-                <div class="content-left">
-                    <span>MARIGNIER BOULANGERIE</span>
-                    <p>Une boulangerie de confiance traversant les générations depuis 1985.</p>
-                    <p>12 rue des Maillets, 72000 Le Mans,</p>
-                    <p>196 rue Nationale, 72000 Le Mans</p>
-                    <a href="contact.html" class="btn">
-                        Contactez-nous
-                    </a>
-                </div>
-            </div>
-            <div class="footer-right">
-                <ul>
-                    <li><a href="#">Nos produits</a></li>
-                    <li><a href="#">Nos boulangeries</a></li>
-                    <li><a href="#">Nos engagements</a></li>
-                    <li><a href="#">Notre histoire</a></li>
-                    <li><a href="#">Suivre notre actualité</a></li>
-                </ul>
+            <div class="footerAbout">
+                <h2>Marignier Boulangerie</h2>
+                <p>Une boulangerie de confiance, de génération en génération depuis 1985.</p>
+                <a href="contact.html" class="btn">Contactez-nous</a>
             </div>
 
+            <div class="footerAddress">
+                <h2>Nos boulangeries</h2>
+                <address>
+                    <p>12 rue des Maillets<br>72000 Le Mans</p>
+                    <p>196 rue Nationale<br>72000 Le Mans</p>
+                </address>
+            </div>
+
+            <nav class="footer-right" aria-label="Pied de page">
+                <h2>Le site</h2>
+                <ul>
+                    <li><a href="produits.html">Nos produits</a></li>
+                    <li><a href="boulangeries.html">Nos boulangeries</a></li>
+                    <li><a href="engagements.html">Nos engagements</a></li>
+                    <li><a href="histoire.html">Notre histoire</a></li>
+                    <li><a href="actu.html">Notre actualité</a></li>
+                </ul>
+            </nav>
         </div>
 
         <div class="bottomFooter">
-            <p><b>© 2026 MARIGNIER BOULANGERIE.</b> Tous droits réservés.</p>
+            <p><b>© 2026 Marignier Boulangerie.</b> Tous droits réservés.</p>
         </div>
     </footer>
 

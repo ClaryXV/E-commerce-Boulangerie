@@ -1,56 +1,110 @@
-@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap');
-*{
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    text-decoration: none;
-    font-family: "Manrope", sans-serif;
-}
-img{
-    width: 250px;
-}
+/* =========================================================
+   Page Notre histoire
+   Se charge APRÈS styles.css : il fournit déjà le fond,
+   les polices, les couleurs, le header, le footer, les
+   boutons et le style de base du carrousel (#slider).
+   ========================================================= */
 
 #slider {
-    max-width: 1280px;
-    margin: 30px auto;
-    padding: 0 20px;
     display: flex;
-    justify-content: center;
+    align-items: center;
+    gap: 60px;
+    margin-top: 50px;
 }
 
+/* ------------------------------------------ MENU (frise) */
+.menu {
+    flex: 0 0 38%;
+    min-width: 0;
+}
+
+.menu h1 {
+    margin-bottom: 32px;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 800;
+}
+
+.date1,
+.date2,
+.date3,
+.date4 {
+    margin-bottom: 14px;
+    padding: 14px 18px;
+    border-radius: 24px;
+    background-color: transparent;
+    transition: background-color 0.25s ease;
+}
+
+/* l'année : un bouton rond de côté */
+.menu label {
+    display: inline-flex;
+    align-items: center;
+    padding: 10px 26px;
+    background-color: #FFFFFF;
+    color: #2B1810;
+    border-radius: 999px;
+    font-family: "Bricolage Grotesque", "Manrope", sans-serif;
+    font-size: 28px;
+    font-weight: 800;
+    line-height: 1.2;
+    cursor: pointer;
+    user-select: none;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.menu label:hover {
+    background-color: #2B1810;
+    color: #FAF0F2;
+}
+
+/* le texte n'apparaît que pour l'année sélectionnée */
+.texte {
+    display: none;
+    margin-top: 14px;
+    padding-left: 6px;
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 1.6;
+    color: #5C4A44;
+}
+
+/* ------------------------------------------ ANNÉE ACTIVE */
+#radio1:checked ~ .menu .date1,
+#radio2:checked ~ .menu .date2,
+#radio3:checked ~ .menu .date3,
+#radio4:checked ~ .menu .date4 {
+    background-color: #FFFFFF;
+}
+
+#radio1:checked ~ .menu .date1 label,
+#radio2:checked ~ .menu .date2 label,
+#radio3:checked ~ .menu .date3 label,
+#radio4:checked ~ .menu .date4 label {
+    background-color: #B02A55;
+    color: #FFFFFF;
+}
+
+#radio1:checked ~ .menu .date1 .texte,
+#radio2:checked ~ .menu .date2 .texte,
+#radio3:checked ~ .menu .date3 .texte,
+#radio4:checked ~ .menu .date4 .texte {
+    display: block;
+}
+
+/* ------------------------------------------ CARROUSEL */
 .sliderContainer {
-    overflow: hidden;
-    border-radius: 25px
+    flex: 1 1 0;
+    min-width: 0;
 }
 
-.sliderTrack {
-    display: flex;
-    transition: transform 0.5s ease;
-}
+#radio1:checked ~ .sliderContainer .sliderTrack { transform: translateX(0%); }
+#radio2:checked ~ .sliderContainer .sliderTrack { transform: translateX(-100%); }
+#radio3:checked ~ .sliderContainer .sliderTrack { transform: translateX(-200%); }
+#radio4:checked ~ .sliderContainer .sliderTrack { transform: translateX(-300%); }
 
-#radio1:checked ~ /*regarde les balises voisines*/ .sliderContainer .sliderTrack {
-     transform: translateX(0%); /*décale la slide*/
-
-
-}
-#radio2:checked ~ .sliderContainer .sliderTrack {
-     transform: translateX(-100%); 
-}
-#radio3:checked ~ .sliderContainer .sliderTrack {
-     transform: translateX(-200%); 
-}
-#radio4:checked ~ .sliderContainer .sliderTrack {
-     transform: translateX(-300%); 
-}
 .slide {
-    position: relative;
-    min-width: 100%;
-    min-height: 600px;
-    background-color: #ead5da;
-    overflow: hidden;
-    border-radius: 20px;
+    min-height: 560px;
 }
-
 
 .slide img {
     position: absolute;
@@ -58,121 +112,31 @@ img{
     width: 100%;
     height: 100%;
     object-fit: cover;
-    border-radius: 20px;
-    
 }
 
+/* ------------------------------------------ TABLETTE */
+@media (max-width: 1000px) {
+    #slider { gap: 36px; }
 
+    .menu { flex-basis: 42%; }
 
-label {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    width: 100px;
-    height: 100px;
-    border-radius: 50%;
-    background-color: #FAF0F2;
-    color: black;
-    font-size: 16px;
-    cursor: pointer;
-    user-select: none;
-    transition: all 0.2s ease;
-    font-size: 40px;
-    font-weight: 1000;
-}
-label:hover { 
-    background-color: black; 
-    color: #ffffff; 
+    .menu label { font-size: 24px; }
+
+    .texte { font-size: 16px; }
+
+    .slide { min-height: 480px; }
 }
 
-.sliderContainer{
-    width: 50%;
-    
+/* ------------------------------------------ MOBILE */
+@media (max-width: 760px) {
+    #slider {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 32px;
+        margin-top: 30px;
+    }
 
-}
+    .menu { flex: none; }
 
-.menu{
-    width: 50%;
+    .slide { min-height: 340px; }
 }
-
-.date1, .date2, .date3, .date4{
-    margin-bottom: 5%;
-    margin-right: 5%;
-    border-radius: 20px;
-
-}
-
-.texte{
-    display: none;
-    margin-left: 5%;
-
-}
-
-h1{
-    margin-left: 20%;
-}
-
-#radio1:checked ~ /*regarde les balises voisines*/ .menu .date1 .texte {
-    margin-top: 5px;
-    display: flex;
-    
-}
-#radio2:checked ~ /*regarde les balises voisines*/ .menu .date2 .texte {
-    display: flex;
-    margin-top: 5px;
-}
-#radio3:checked ~ /*regarde les balises voisines*/ .menu .date3 .texte {
-    display: flex;
-    margin-top: 5px;
-}
-#radio4:checked ~ /*regarde les balises voisines*/ .menu .date4 .texte {
-    display: flex;
-    margin-top: 5px;
-    
-}
-.texte{
-    font-size :20px;
-    font-weight: 200;
-}
-
-/*--------------fond en blanc ----------------------------------------------------------*/
-
-#radio1:checked ~ /*regarde les balises voisines*/ .menu .date1 , .menu .date1 label {
-    background-color: #ffffff;
-    
-}
-
-#radio2:checked ~ /*regarde les balises voisines*/ .menu .date2 , .menu .date2 label {
-    background-color: #ffffff;
-    
-}
-#radio3:checked ~ /*regarde les balises voisines*/ .menu .date3 , .menu .date3 label {
-    background-color: #ffffff;
-    
-}
-#radio4:checked ~ /*regarde les balises voisines*/ .menu .date4 , .menu .date4 label {
-    background-color: #ffffff;
-    
-}
-
-/*-------------------------------------remise du fond d'origine --------------------------------*/
-
-#radio1:not(:checked) ~ /*regarde les balises voisines*/  .menu .date1 label {
-    background-color: #FAF0F2;
-    
-}
-
-#radio2:not(:checked) ~ /*regarde les balises voisines*/  .menu .date2 label {
-    background-color: #FAF0F2;
-    
-}
-#radio3:not(:checked) ~ /*regarde les balises voisines*/ .menu .date3 label {
-    background-color: #FAF0F2;
-    
-}
-#radio4:not(:checked) ~ /*regarde les balises voisines*/  .menu .date4 label {
-    background-color: #FAF0F2;
-    
-}
-
-
