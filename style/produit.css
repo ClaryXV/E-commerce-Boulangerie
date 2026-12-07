@@ -1,0 +1,99 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap');
+*{
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    text-decoration: none;
+    font-family: "Manrope", sans-serif;
+}
+
+/* Curseur main sur les cartes cliquables */
+.contentMenu label.cardMenu {
+  cursor: pointer;
+}
+
+/* Mise en évidence de la catégorie active (optionnel, tu peux adapter) */
+#cat-boulangerie:checked ~ .contentMenu label[for="cat-boulangerie"] h3,
+#cat-patisserie:checked ~ .contentMenu label[for="cat-patisserie"] h3,
+#cat-restauration:checked ~ .contentMenu label[for="cat-restauration"] h3,
+#cat-chocolat:checked ~ .contentMenu label[for="cat-chocolat"] h3 {
+  text-decoration: underline;
+  font-weight: 700;
+}
+
+/* Toutes les grilles de produits sont masquées par défaut */
+.grille-categorie {
+  display: none;
+  background-color: #FAF0F2;
+  padding: 28px 24px;
+  border-radius: 6px;
+  flex-wrap: wrap;
+  gap: 14px 8px;
+  justify-content: flex-start;
+  align-items: flex-end;
+}
+
+/* Affichage uniquement de la catégorie sélectionnée */
+#cat-boulangerie:checked ~ .boulangerie_viennoiseries,
+#cat-patisserie:checked ~ .patisserie,
+#cat-restauration:checked ~ .restauration,
+#cat-chocolat:checked ~ .chocolat {
+  display: flex;
+  animation: apparition 0.3s ease;
+}
+
+@keyframes apparition {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 5 produits par ligne */
+.grille-categorie .produit {
+  flex: 0 0 calc((100% - 32px) / 5);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.grille-categorie .produit img {
+  width: 175px;
+  height: 135px;
+  object-fit: fill;
+  margin-bottom: 10px;
+  display: block;
+}
+
+.grille-categorie .produit .texte p {
+  font-size: 0.78rem;
+  color: #2b2b2b;
+  margin: 0;
+}
+
+@media (max-width: 992px) {
+  .grille-categorie .produit {
+    flex: 0 0 calc((100% - 16px) / 3);
+  }
+}
+
+@media (max-width: 600px) {
+  .grille-categorie {
+    gap: 16px 8px;
+  }
+
+  .grille-categorie .produit {
+    flex: 0 0 calc((100% - 8px) / 2);
+  }
+
+  .grille-categorie .produit img {
+    width: 130px;
+    height: 105px;
+  }
+}

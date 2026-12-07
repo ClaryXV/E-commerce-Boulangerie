@@ -1,12 +1,15 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Boulangerie</title>
     <link rel="shortcut icon" href="img/logo.png" type="image/x-icon">
     <link rel="stylesheet" href="style/styles.css">
+    <link rel="stylesheet" href="style/produit.css">
 </head>
+
 <body>
     <header>
         <div class="headerContent">
@@ -18,7 +21,7 @@
                 </ul>
             </div>
             <a id="logoLien" href="index.html"> <img src="img/logo.png" alt="Logo de notre boulangerie MARIGNIER"></a>
-             <div class="headerRight">
+            <div class="headerRight">
                 <ul>
                     <li><a href="histoire.html">Notre histoire</a></li>
                     <li><a href="actu.html">Suivre l'actu</a></li>
@@ -27,32 +30,195 @@
             </div>
         </div>
     </header>
-        <footer class="footer">
-        <div class="topFooter">
-            <div class="footer-left">
-            <div class="imgFooter">
-                <img src="img/logo.png" alt="Logo de notre boulangerie MARIGNIER">
-            </div>
-            <div class="content-left">
-                <span>MARIGNIER BOULANGERIE</span>
-                <p>Une boulangerie de confiance traversant les générations depuis 1985.</p>
-                <p>12 rue des Maillets, 72000 Le Mans,</p>
-                <p>196 rue Nationale, 72000 Le Mans</p>
-                <a href="contact.html" class="btn">
-                    Contactez-nous
-                </a>
-            </div>
-        </div>
-        <div class="footer-right">
-            <ul>
-                <li><a href="#">Nos produits</a></li>
-                <li><a href="#">Nos boulangeries</a></li>
-                <li><a href="#">Nos engagements</a></li>
-                <li><a href="#">Notre histoire</a></li>
-                <li><a href="#">Suivre notre actualité</a></li>
-            </ul>
+
+    <section id="cardsMenu">
+        <!-- Boutons radio invisibles (comme dans histoire.html) -->
+        <input type="radio" name="categorie" id="cat-boulangerie" checked hidden>
+        <input type="radio" name="categorie" id="cat-patisserie" hidden>
+        <input type="radio" name="categorie" id="cat-restauration" hidden>
+        <input type="radio" name="categorie" id="cat-chocolat" hidden>
+
+        <h2>
+            Découvrez nos produits
+        </h2>
+
+        <div class="contentMenu">
+            <label class="cardMenu" for="cat-boulangerie">
+                <div class="contentImage">
+                    <img src="img/Viennoiseries.jpg" alt="Photo Boulangerie/Vienoiseries">
+                </div>
+                <h3>
+                    Boulangerie/Vienoiseries
+                </h3>
+            </label>
+
+            <label class="cardMenu" for="cat-patisserie">
+                <div class="contentImage">
+                    <img src="img/patisserie.jpg" alt="Photo Pâtisserie">
+                </div>
+                <h3>
+                    Pâtisserie
+                </h3>
+            </label>
+
+            <label class="cardMenu" for="cat-restauration">
+                <div class="contentImage">
+                    <img src="img/restauration.jpg" alt="Photo Restauration">
+                </div>
+                <h3>
+                    Restauration
+                </h3>
+            </label>
+
+            <label class="cardMenu" for="cat-chocolat">
+                <div class="contentImage">
+                    <img src="img/chocolat.jpg" alt="Photo de chocolats">
+                </div>
+                <h3>
+                    Chocolats
+                </h3>
+            </label>
+
+            <a class="cardMenu" href="contact.html">
+                <div class="contentImage">
+                    <img src="img/commande.jpg" alt="Photo de commandes">
+                </div>
+                <h3>
+                    Commander
+                </h3>
+            </a>
         </div>
 
+        <!-- Catégorie 1 : Boulangerie / Viennoiseries -->
+        <div class="grille-categorie boulangerie_viennoiseries">
+            <div class="produit">
+                <img src="img/chouquette.jpg" alt="img chouquette">
+                <div class="texte"><p>chouquette au sucre</p></div>
+            </div>
+            <div class="produit">
+                <img src="img/cookie.jpg" alt="img cookie">
+                <div class="texte"><p>cookie au chocolat</p></div>
+            </div>
+            <div class="produit">
+                <img src="img/croissanttt.jpg" alt="img croissant">
+                <div class="texte"><p>croissant au beurre</p></div>
+            </div>
+            <div class="produit">
+                <img src="img/focaccia.jpg" alt="img focaccia">
+                <div class="texte"><p>foccacia</p></div>
+            </div>
+            <div class="produit">
+                <img src="img/pain au chocolat.jpg" alt="img pain au chocolat">
+                <div class="texte"><p>pain au chocolat</p></div>
+            </div>
+            <div class="produit">
+                <img src="img/pepito.jpg" alt="img pepito">
+                <div class="texte"><p>pepito</p></div>
+            </div>
+            <div class="produit">
+                <img src="img/trad.jpg" alt="img baguette tradition">
+                <div class="texte"><p>baguette tradition</p></div>
+            </div>
+            <div class="produit">
+                <img src="img/solognot.jpg" alt="img solognot">
+                <div class="texte"><p>solognot</p></div>
+            </div>
+            <div class="produit">
+                <img src="img/petite boule.jpg" alt="img petite boule">
+                <div class="texte"><p>petite boule</p></div>
+            </div>
+            <div class="produit">
+                <img src="img/demi moulee.jpg" alt="img demi baguette moulée">
+                <div class="texte"><p>demi moulée</p></div>
+            </div>
+        </div>
+
+        <!-- Catégorie 2 : Pâtisserie -->
+        <div class="grille-categorie patisserie">
+            <div class="produit">
+                <img src="img/fondant.jpg" alt="img fondant au chocolat">
+                <div class="texte"><p>fondant au chocolat</p></div>
+            </div>
+            <div class="produit">
+                <img src="img/fraise.jpg" alt="img tartelette aux fraise">
+                <div class="texte"><p>tartelette aux fraise</p></div>
+            </div>
+            <div class="produit">
+                <img src="img/framboise.jpg" alt="img tartelette aux framboises">
+                <div class="texte"><p>tartelette aux framboises</p></div>
+            </div>
+            <div class="produit">
+                <img src="img/grille.jpg" alt="img grillé aux pommes">
+                <div class="texte"><p>grillé aux pommes</p></div>
+            </div>
+            <div class="produit">
+                <img src="img/muffin.jpg" alt="img muffin au chocolat">
+                <div class="texte"><p>muffin au myrtilles</p></div>
+            </div>
+            <div class="produit">
+                <img src="img/pomme.jpg" alt="img tartelette aux pommes">
+                <div class="texte"><p>tartelette aux pommes</p></div>
+            </div>
+        </div>
+
+        <!-- Catégorie 3 : Restauration -->
+        <div class="grille-categorie restauration">
+            <div class="produit">
+                <img src="img/jambon beurre.jpg" alt="img sandwich jambon beurre crudité">
+                <div class="texte"><p>jambon beurre crudité</p></div>
+            </div>
+            <div class="produit">
+                <img src="img/poulet crudite.jpg" alt="img sandwich poulet crudité">
+                <div class="texte"><p>poulet crudité</p></div>
+            </div>
+            <div class="produit">
+                <img src="img/la provencale.jpg" alt="img pizza provencale">
+                <div class="texte"><p>pizza provencale</p></div>
+            </div>
+        </div>
+
+        <!-- Catégorie 4 : Chocolats -->
+        <div class="grille-categorie chocolat">
+            <div class="produit">
+                <img src="img/kitkat.jpg" alt="img chocalat kitkat">
+                <div class="texte"><p>kitkat</p></div>
+            </div>
+            <div class="produit">
+                <img src="img/aiguillette orange.jpg" alt="img aiguillette orange">
+                <div class="texte"><p>aiguillette orange</p></div>
+            </div>
+            <div class="produit">
+                <img src="img/chocolat fuillete.jpg" alt="img chocolat feuilleté">
+                <div class="texte"><p>chocolat feuilleté</p></div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="topFooter">
+            <div class="footer-left">
+                <div class="imgFooter">
+                    <img src="img/logo.png" alt="Logo de notre boulangerie MARIGNIER">
+                </div>
+                <div class="content-left">
+                    <span>MARIGNIER BOULANGERIE</span>
+                    <p>Une boulangerie de confiance traversant les générations depuis 1985.</p>
+                    <p>12 rue des Maillets, 72000 Le Mans,</p>
+                    <p>196 rue Nationale, 72000 Le Mans</p>
+                    <a href="contact.html" class="btn">
+                        Contactez-nous
+                    </a>
+                </div>
+            </div>
+            <div class="footer-right">
+                <ul>
+                    <li><a href="#">Nos produits</a></li>
+                    <li><a href="#">Nos boulangeries</a></li>
+                    <li><a href="#">Nos engagements</a></li>
+                    <li><a href="#">Notre histoire</a></li>
+                    <li><a href="#">Suivre notre actualité</a></li>
+                </ul>
+            </div>
         </div>
 
         <div class="bottomFooter">
@@ -61,4 +227,5 @@
     </footer>
 
 </body>
+
 </html>

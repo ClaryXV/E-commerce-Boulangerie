@@ -31,6 +31,7 @@ img{
 #radio1:checked ~ /*regarde les balises voisines*/ .sliderContainer .sliderTrack {
      transform: translateX(0%); /*décale la slide*/
 
+
 }
 #radio2:checked ~ .sliderContainer .sliderTrack {
      transform: translateX(-100%); 
@@ -67,8 +68,8 @@ label {
     display: flex;
     justify-content: center;
     align-items: center;
-    width: 120px;
-    height: 120px;
+    width: 100px;
+    height: 100px;
     border-radius: 50%;
     background-color: #FAF0F2;
     color: black;
@@ -96,16 +97,25 @@ label:hover {
 
 .date1, .date2, .date3, .date4{
     margin-bottom: 5%;
+    margin-right: 5%;
+    border-radius: 20px;
+
 }
 
 .texte{
     display: none;
+    margin-left: 5%;
 
+}
+
+h1{
+    margin-left: 20%;
 }
 
 #radio1:checked ~ /*regarde les balises voisines*/ .menu .date1 .texte {
     margin-top: 5px;
     display: flex;
+    
 }
 #radio2:checked ~ /*regarde les balises voisines*/ .menu .date2 .texte {
     display: flex;
@@ -124,3 +134,45 @@ label:hover {
     font-size :20px;
     font-weight: 200;
 }
+
+/*--------------fond en blanc ----------------------------------------------------------*/
+
+#radio1:checked ~ /*regarde les balises voisines*/ .menu .date1 , .menu .date1 label {
+    background-color: #ffffff;
+    
+}
+
+#radio2:checked ~ /*regarde les balises voisines*/ .menu .date2 , .menu .date2 label {
+    background-color: #ffffff;
+    
+}
+#radio3:checked ~ /*regarde les balises voisines*/ .menu .date3 , .menu .date3 label {
+    background-color: #ffffff;
+    
+}
+#radio4:checked ~ /*regarde les balises voisines*/ .menu .date4 , .menu .date4 label {
+    background-color: #ffffff;
+    
+}
+
+/*-------------------------------------remise du fond d'origine --------------------------------*/
+
+#radio1:not(:checked) ~ /*regarde les balises voisines*/  .menu .date1 label {
+    background-color: #FAF0F2;
+    
+}
+
+#radio2:not(:checked) ~ /*regarde les balises voisines*/  .menu .date2 label {
+    background-color: #FAF0F2;
+    
+}
+#radio3:not(:checked) ~ /*regarde les balises voisines*/ .menu .date3 label {
+    background-color: #FAF0F2;
+    
+}
+#radio4:not(:checked) ~ /*regarde les balises voisines*/  .menu .date4 label {
+    background-color: #FAF0F2;
+    
+}
+
+
