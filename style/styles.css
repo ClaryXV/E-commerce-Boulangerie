@@ -47,9 +47,9 @@ body {
     line-height: 1.6;
 }
 
+
 h1,
-h2,
-h3 {
+h2 {
     font-family: "Bricolage Grotesque", "Manrope", sans-serif;
     line-height: 1.1;
     letter-spacing: -0.02em;
@@ -242,7 +242,7 @@ header nav a:not(.navCta):focus-visible::after {
     font-weight: 700;
 }
 
-.slideCard h2 {
+.slideCard h1 {
     font-size: 26px;
     font-weight: 800;
     line-height: 1.2;
@@ -301,13 +301,13 @@ header nav a:not(.navCta):focus-visible::after {
     padding: 0px 20px;
 }
 
-#cardsMenu h2,
-.contentTexte h2 {
+#cardsMenu h1,
+.contentTexte h1 {
     font-size: 2rem;
     font-weight: 800;
 }
 
-#cardsMenu h2 {
+#cardsMenu h1 {
     margin-bottom: 40px;
     text-align: center;
 }
@@ -345,7 +345,7 @@ header nav a:not(.navCta):focus-visible::after {
     transform: scale(1.06);
 }
 
-.cardMenu h3 {
+.cardMenu h2 {
     margin-top: 12px;
     font-family: "Manrope", sans-serif;
     font-size: 16px;
@@ -383,7 +383,7 @@ header nav a:not(.navCta):focus-visible::after {
     min-width: 0;
 }
 
-.contentTexte h2 {
+.contentTexte h1 {
     margin-bottom: 28px;
 }
 
@@ -410,7 +410,7 @@ header nav a:not(.navCta):focus-visible::after {
     border-top: 2px solid #2B1810;
 }
 
-.engagementsList h3 {
+.engagementsList h2 {
     margin-bottom: 8px;
     font-size: 22px;
     font-weight: 700;
@@ -451,7 +451,7 @@ footer {
     flex: 1 1 0;
 }
 
-footer h2 {
+footer h1 {
     margin-bottom: 14px;
     font-size: 18px;
     font-weight: 700;
@@ -598,7 +598,7 @@ footer address {
         padding: 20px;
     }
 
-    .slideCard h2 {
+    .slideCard h1 {
         font-size: 21px;
     }
 
