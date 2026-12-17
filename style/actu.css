@@ -1,37 +1,20 @@
-@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap');
-
-* {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    text-decoration: none;
-    font-family: "Manrope", sans-serif;
-    box-sizing: border-box;
-}
-
-body {
-    background-color: #FAF0F2;
-    font-size: 100%;
-}
-
-
 section .p1,
 section .p2,
 section .p3 {
     display: flex;
     align-items: stretch;
-    height: 400px; /* Hauteur fixe pour que les 3 blocs soient strictement égaux */
+    height: 400px; /* h fixe pour que les 3 blocs soient strictement égaux */
     margin: 4% 5%;
     border-radius: 30px;
     background-color: #FFFFFF;
-    overflow: hidden; /* Coupe proprement ce qui dépasse des coins arrondis */
+    overflow: hidden; /* coupe proprement ce qui dépasse des coins arrondis */
 }
 
 
 section .p1 .t1,
 section .p2 .t2,
 section .p3 .t3 {
-    flex: 1; /* Prend exactement 50% de la largeur */
+    flex: 1; /* exactement 50% de la largeur */
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -40,9 +23,9 @@ section .p3 .t3 {
     padding: 30px 50px;
 }
 
-section .p1 .t1 h3,
-section .p2 .t2 h3,
-section .p3 .t3 h3 {
+section .p1 .t1 h2,
+section .p2 .t2 h2,
+section .p3 .t3 h2 {
     font-size: 28px;
     padding-bottom: 15px;
 }
@@ -55,12 +38,12 @@ section .p3 .t3 p {
     line-height: 1.6;
 }
 
-/*----------------------------------------------------- IMAGES (50% DE LA CARTE, SANS DÉFORMATION) ------------------------------------------------------------------------------------------*/
+/*----------------------------------------------------- IMAGES (50% DE LA CARTE, SANS DÉFORMATION) */
 
 section .p1 .i1,
 section .p2 .i2,
 section .p3 .i3 {
-    flex: 1; /* Prend exactement l'autre moitié (50%) */
+    flex: 1; /* pour remplir  l'autre moitié (50%) */
     height: 100%;
 }
 
@@ -69,11 +52,11 @@ section .p3 .i3 {
 .p3 .i3 img {
     width: 100%;
     height: 100%;
-    object-fit: cover; /* Remplit toute la zone en recadrant proprement sans écraser l'image */
+    object-fit: cover; /* remplit la zone sans écraser l'image */
     display: block;
 }
 
-/*----------------------------------------------------- ARRONDIR LES IMAGES ------------------------------------------------------------------------------------------*/
+/*----------------------------------------------------- ARRONDIR LES IMAGES*/
 
 .i1 img,
 .i3 img {
@@ -84,4 +67,88 @@ section .p3 .i3 {
 .i2 img {
     border-top-left-radius: 30px;
     border-bottom-left-radius: 30px;
+}
+
+/* ------------------------------------------ TABLETTE */
+@media (max-width: 1000px) {
+    section .p1,
+    section .p2,
+    section .p3 {
+        height: 340px;
+        margin: 30px 20px;
+    }
+
+    section .p1 .t1,
+    section .p2 .t2,
+    section .p3 .t3 {
+        padding: 24px 30px;
+    }
+
+    section .p1 .t1 h2,
+    section .p2 .t2 h2,
+    section .p3 .t3 h2 {
+        font-size: 24px;
+        padding-bottom: 12px;
+    }
+
+    section .p1 .t1 p,
+    section .p2 .t2 p,
+    section .p3 .t3 p {
+        font-size: 16px;
+    }
+}
+
+/* ------------------------------------------ MOBILE */
+@media (max-width: 760px) {
+    /* image dessus texte en dessous */
+    section .p1,
+    section .p3 {
+        flex-direction: column-reverse;
+    }
+
+    section .p2 {
+        flex-direction: column;
+    }
+
+    section .p1,
+    section .p2,
+    section .p3 {
+        height: auto;
+        margin: 20px 16px;
+        border-radius: 24px;
+    }
+
+    section .p1 .t1,
+    section .p2 .t2,
+    section .p3 .t3 {
+        flex: none;
+        padding: 24px 20px 28px;
+    }
+
+    section .p1 .t1 h2,
+    section .p2 .t2 h2,
+    section .p3 .t3 h2 {
+        font-size: 22px;
+        padding-bottom: 10px;
+    }
+
+    section .p1 .t1 p,
+    section .p2 .t2 p,
+    section .p3 .t3 p {
+        font-size: 16px;
+        line-height: 1.5;
+    }
+
+    section .p1 .i1,
+    section .p2 .i2,
+    section .p3 .i3 {
+        flex: none;
+        height: 220px;
+    }
+
+    .i1 img,
+    .i2 img,
+    .i3 img {
+        border-radius: 0;
+    }
 }

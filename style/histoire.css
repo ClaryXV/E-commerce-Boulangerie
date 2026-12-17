@@ -1,27 +1,32 @@
-/* =========================================================
-   Page Notre histoire
-   Se charge APRÈS styles.css : il fournit déjà le fond,
-   les polices, les couleurs, le header, le footer, les
-   boutons et le style de base du carrousel (#slider).
-   ========================================================= */
-
+/* ------------------------------------------ CONTENEUR */
 #slider {
+    position: relative;
+    max-width: 1500px;
+    margin: 50px auto 0;
+    padding: 0 20px;
     display: flex;
     align-items: center;
-    gap: 60px;
-    margin-top: 50px;
+    justify-content: space-between;
 }
 
-/* ------------------------------------------ MENU (frise) */
+/* contour visible quand on navigue au clavier entre les années */
+#slider:has(input:focus-visible) .sliderContainer {
+    outline: 3px solid #B02A55;
+    outline-offset: 4px;
+}
+
+/* ------------------------------------------ MENU */
 .menu {
-    flex: 0 0 38%;
-    min-width: 0;
+    width: 38%;
 }
 
 .menu h1 {
     margin-bottom: 32px;
-    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-family: "Bricolage Grotesque", "Manrope", sans-serif;
+    font-size: 2rem;
     font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
 }
 
 .date1,
@@ -35,7 +40,7 @@
     transition: background-color 0.25s ease;
 }
 
-/* l'année : un bouton rond de côté */
+/* l'année en un bouton rond */
 .menu label {
     display: inline-flex;
     align-items: center;
@@ -57,7 +62,7 @@
     color: #FAF0F2;
 }
 
-/* le texte n'apparaît que pour l'année sélectionnée */
+/* le texte n'apparait que pour l'année sélectionnée */
 .texte {
     display: none;
     margin-top: 14px;
@@ -93,22 +98,35 @@
 
 /* ------------------------------------------ CARROUSEL */
 .sliderContainer {
-    flex: 1 1 0;
-    min-width: 0;
+    width: 58%;
+    overflow: hidden;
+    border-radius: 36px;
 }
 
+.sliderTrack {
+    display: flex;
+    transition: transform 0.6s cubic-bezier(.65, .05, .25, 1); /*petite anim*/
+}
+
+/* ~ regarde les balises voisines pour décaler la slide */
 #radio1:checked ~ .sliderContainer .sliderTrack { transform: translateX(0%); }
 #radio2:checked ~ .sliderContainer .sliderTrack { transform: translateX(-100%); }
 #radio3:checked ~ .sliderContainer .sliderTrack { transform: translateX(-200%); }
 #radio4:checked ~ .sliderContainer .sliderTrack { transform: translateX(-300%); }
 
 .slide {
+    position: relative;
+    min-width: 100%;
     min-height: 560px;
+    overflow: hidden;
+    background-color: #EBD3CB;
 }
+
 
 .slide img {
     position: absolute;
     inset: 0;
+    display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;
@@ -116,15 +134,24 @@
 
 /* ------------------------------------------ TABLETTE */
 @media (max-width: 1000px) {
-    #slider { gap: 36px; }
+    .menu {
+        width: 42%;
+    }
 
-    .menu { flex-basis: 42%; }
+    .sliderContainer {
+        width: 54%;
+    }
+    .menu label {
+        font-size: 24px;
+    }
 
-    .menu label { font-size: 24px; }
+    .texte {
+        font-size: 16px;
+    }
 
-    .texte { font-size: 16px; }
-
-    .slide { min-height: 480px; }
+    .slide {
+        min-height: 480px;
+    }
 }
 
 /* ------------------------------------------ MOBILE */
@@ -132,11 +159,41 @@
     #slider {
         flex-direction: column;
         align-items: stretch;
-        gap: 32px;
         margin-top: 30px;
+        padding: 0 16px;
     }
 
-    .menu { flex: none; }
+    .menu h1 {
+        margin-bottom: 20px;
+    }
 
-    .slide { min-height: 340px; }
+    .date1,
+    .date2,
+    .date3,
+    .date4 {
+        padding: 12px 14px;
+    }
+
+    .menu label {
+        padding: 8px 20px;
+        font-size: 22px;
+    }
+
+    .texte {
+        font-size: 16px;
+    }
+    .menu {
+        margin-bottom: 28px;
+    }
+    .menu,
+    .sliderContainer {
+        width: 100%;
+    }
+
+    .sliderContainer {
+        border-radius: 24px;
+    }
+    .slide {
+        min-height: 320px;
+    }
 }

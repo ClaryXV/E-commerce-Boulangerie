@@ -4,14 +4,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Marignier Boulangerie, Le Mans</title>
+    <title>Boulangerie Marignier</title>
     <link rel="shortcut icon" href="img/logo.png" type="image/x-icon">
+    <link rel="stylesheet" href="style/headerFooter.css">
     <link rel="stylesheet" href="style/styles.css">
 </head>
 
 <body>
     <header>
         <div class="headerContent">
+            <input class="srOnly" type="checkbox" id="menuToggle">  <!-- case invisible qui mémorise l'état ouvert/fermé -->
+            <label class="burger" for="menuToggle">
+                <span></span>
+            </label>
+
             <nav class="headerLeft">
                 <ul>
                     <li><a href="produits.html">Produits</a></li>

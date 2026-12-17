@@ -1,44 +1,49 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Boulangerie</title>
+    <title>Produits - Boulangerie Marignier</title>
     <link rel="shortcut icon" href="img/logo.png" type="image/x-icon">
-    <link rel="stylesheet" href="style/styles.css">
+    <link rel="stylesheet" href="style/headerFooter.css">
     <link rel="stylesheet" href="style/produit.css">
 </head>
 
 <body>
 <header>
-    <div class="headerContent">
-        <nav class="headerLeft" aria-label="Navigation principale">
-            <ul>
-                <li><a href="produits.html">Produits</a></li>
-                <li><a href="boulangeries.html">Boulangeries</a></li>
-                <li><a href="engagements.html">Engagements</a></li>
-            </ul>
-        </nav>
+        <div class="headerContent">
+            <input class="srOnly" type="checkbox" id="menuToggle">  <!-- case invisible qui mémorise l'état ouvert/fermé -->
+            <label class="burger" for="menuToggle">
+                <span></span>
+            </label>
 
-        <a id="logoLien" href="index.html"><img src="img/logo.png" alt="Logo de la boulangerie Marignier"></a>
+            <nav class="headerLeft">
+                <ul>
+                    <li><a href="produits.html">Produits</a></li>
+                    <li><a href="boulangeries.html">Boulangeries</a></li>
+                    <li><a href="engagements.html">Engagements</a></li>
+                </ul>
+            </nav>
 
-        <nav class="headerRight" aria-label="Navigation secondaire">
-            <ul>
-                <li><a href="histoire.html">Notre histoire</a></li>
-                <li><a href="actu.html">Actualités</a></li>
-                <li><a class="navCta" href="contact.html">Contact</a></li>
-            </ul>
-        </nav>
-    </div>
-</header>
+            <a id="logoLien" href="index.html"><img src="img/logo.png" alt="Logo de la boulangerie Marignier"></a>
+
+            <nav class="headerRight">
+                <ul>
+                    <li><a href="histoire.html">Notre histoire</a></li>
+                    <li><a href="actu.html">Actualités</a></li>
+                    <li><a class="navCta" href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
 
     <section id="cardsMenu">
         <!-- Boutons radio invisibles (comme dans histoire.html) -->
-        <input class="srOnly" type="radio" name="categorie" id="cat-boulangerie" checked aria-label="Boulangerie et viennoiseries">
-        <input class="srOnly" type="radio" name="categorie" id="cat-patisserie" aria-label="Pâtisserie">
-        <input class="srOnly" type="radio" name="categorie" id="cat-restauration" aria-label="Restauration">
-        <input class="srOnly" type="radio" name="categorie" id="cat-chocolat" aria-label="Chocolats">
+        <input class="srOnly" type="radio" name="categorie" id="cat-boulangerie" checked>
+        <input class="srOnly" type="radio" name="categorie" id="cat-patisserie">
+        <input class="srOnly" type="radio" name="categorie" id="cat-restauration">
+        <input class="srOnly" type="radio" name="categorie" id="cat-chocolat">
 
         <h1>
             Découvrez nos produits
@@ -225,7 +230,7 @@
             </address>
         </div>
 
-        <nav class="footer-right" aria-label="Pied de page">
+        <nav class="footer-right">
             <h2>Le site</h2>
             <ul>
                 <li><a href="produits.html">Nos produits</a></li>

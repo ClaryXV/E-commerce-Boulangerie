@@ -1,51 +1,56 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Boulangerie</title>
+    <title>Notre histoire - Boulangerie Marignier</title>
     <link rel="shortcut icon" href="img/logo.png" type="image/x-icon">
-    <link rel="stylesheet" href="style/styles.css">
+    <link rel="stylesheet" href="style/headerFooter.css">
     <link rel="stylesheet" href="style/histoire.css">
 </head>
 
 <body>
 
 <header>
-    <div class="headerContent">
-        <nav class="headerLeft" aria-label="Navigation principale">
-            <ul>
-                <li><a href="produits.html">Produits</a></li>
-                <li><a href="boulangeries.html">Boulangeries</a></li>
-                <li><a href="engagements.html">Engagements</a></li>
-            </ul>
-        </nav>
+        <div class="headerContent">
+            <input class="srOnly" type="checkbox" id="menuToggle">  <!-- case invisible qui mémorise l'état ouvert/fermé -->
+            <label class="burger" for="menuToggle">
+                <span></span>
+            </label>
 
-        <a id="logoLien" href="index.html"><img src="img/logo.png" alt="Logo de la boulangerie Marignier"></a>
+            <nav class="headerLeft">
+                <ul>
+                    <li><a href="produits.html">Produits</a></li>
+                    <li><a href="boulangeries.html">Boulangeries</a></li>
+                    <li><a href="engagements.html">Engagements</a></li>
+                </ul>
+            </nav>
 
-        <nav class="headerRight" aria-label="Navigation secondaire">
-            <ul>
-                <li><a href="histoire.html">Notre histoire</a></li>
-                <li><a href="actu.html">Actualités</a></li>
-                <li><a class="navCta" href="contact.html">Contact</a></li>
-            </ul>
-        </nav>
-    </div>
-</header>
+            <a id="logoLien" href="index.html"><img src="img/logo.png" alt="Logo de la boulangerie Marignier"></a>
+
+            <nav class="headerRight">
+                <ul>
+                    <li><a href="histoire.html">Notre histoire</a></li>
+                    <li><a href="actu.html">Actualités</a></li>
+                    <li><a class="navCta" href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
 
     
 
     <section id="slider">
-        <input class="srOnly" type="radio" name="slider" id="radio1" checked aria-label="1985">
-        <input class="srOnly" type="radio" name="slider" id="radio2" aria-label="2011">
-        <input class="srOnly" type="radio" name="slider" id="radio3" aria-label="2016">
-        <input class="srOnly" type="radio" name="slider" id="radio4" aria-label="2018">
+        <input class="srOnly" type="radio" name="slider" id="radio1" checked>
+        <input class="srOnly" type="radio" name="slider" id="radio2">
+        <input class="srOnly" type="radio" name="slider" id="radio3">
+        <input class="srOnly" type="radio" name="slider" id="radio4">
 
         <div class="menu">
             <h1>NOTRE HISTOIRE</h1>
 
-            <!-- Texte qui vont ou non s'afficher en fonction de la date ciquée  -->
+            <!-- texte qui s'affiche ou non en fonction de la date cliquée  -->
 
             <div class="date1">
                 <label for="radio1">
@@ -80,7 +85,7 @@
         </div>
 
 
-        <!--         4 images qui cahngent en fonction de la date cliquée          -->
+        <!--         4 images qui changent en fonction de la date cliquée          -->
 
         <div class="sliderContainer">
             <div class="sliderTrack">
@@ -129,7 +134,7 @@
                 </address>
             </div>
 
-            <nav class="footer-right" aria-label="Pied de page">
+            <nav class="footer-right">
                 <h2>Le site</h2>
                 <ul>
                     <li><a href="produits.html">Nos produits</a></li>

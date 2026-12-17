@@ -6,14 +6,19 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Nos engagements - Boulangerie Marignier</title>
     <link rel="shortcut icon" href="img/logo.png" type="image/x-icon">
-    <link rel="stylesheet" href="style/styles.css">
+    <link rel="stylesheet" href="style/headerFooter.css">
     <link rel="stylesheet" href="style/engagement.css">
 </head>
 
 <body>
     <header>
         <div class="headerContent">
-            <nav class="headerLeft" aria-label="Navigation principale">
+            <input class="srOnly" type="checkbox" id="menuToggle">  <!-- case invisible qui mémorise l'état ouvert/fermé -->
+            <label class="burger" for="menuToggle">
+                <span></span>
+            </label>
+
+            <nav class="headerLeft">
                 <ul>
                     <li><a href="produits.html">Produits</a></li>
                     <li><a href="boulangeries.html">Boulangeries</a></li>
@@ -23,7 +28,7 @@
 
             <a id="logoLien" href="index.html"><img src="img/logo.png" alt="Logo de la boulangerie Marignier"></a>
 
-            <nav class="headerRight" aria-label="Navigation secondaire">
+            <nav class="headerRight">
                 <ul>
                     <li><a href="histoire.html">Notre histoire</a></li>
                     <li><a href="actu.html">Actualités</a></li>
@@ -104,7 +109,7 @@
                 </address>
             </div>
 
-            <nav class="footer-right" aria-label="Pied de page">
+            <nav class="footer-right">
                 <h2>Le site</h2>
                 <ul>
                     <li><a href="produits.html">Nos produits</a></li>

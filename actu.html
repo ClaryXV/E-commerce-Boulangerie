@@ -6,32 +6,37 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Actualités - Boulangerie Marignier</title>
     <link rel="shortcut icon" href="img/logo.png" type="image/x-icon">
-    <link rel="stylesheet" href="style/styles.css">
+    <link rel="stylesheet" href="style/headerFooter.css">
     <link rel="stylesheet" href="style/actu.css">
 </head>
 
 <body>
 <header>
-    <div class="headerContent">
-        <nav class="headerLeft" aria-label="Navigation principale">
-            <ul>
-                <li><a href="produits.html">Produits</a></li>
-                <li><a href="boulangeries.html">Boulangeries</a></li>
-                <li><a href="engagements.html">Engagements</a></li>
-            </ul>
-        </nav>
+        <div class="headerContent">
+            <input class="srOnly" type="checkbox" id="menuToggle">  <!-- case invisible qui mémorise l'état ouvert/fermé -->
+            <label class="burger" for="menuToggle">
+                <span></span>
+            </label>
 
-        <a id="logoLien" href="index.html"><img src="img/logo.png" alt="Logo de la boulangerie Marignier"></a>
+            <nav class="headerLeft">
+                <ul>
+                    <li><a href="produits.html">Produits</a></li>
+                    <li><a href="boulangeries.html">Boulangeries</a></li>
+                    <li><a href="engagements.html">Engagements</a></li>
+                </ul>
+            </nav>
 
-        <nav class="headerRight" aria-label="Navigation secondaire">
-            <ul>
-                <li><a href="histoire.html">Notre histoire</a></li>
-                <li><a href="actu.html">Actualités</a></li>
-                <li><a class="navCta" href="contact.html">Contact</a></li>
-            </ul>
-        </nav>
-    </div>
-</header>
+            <a id="logoLien" href="index.html"><img src="img/logo.png" alt="Logo de la boulangerie Marignier"></a>
+
+            <nav class="headerRight">
+                <ul>
+                    <li><a href="histoire.html">Notre histoire</a></li>
+                    <li><a href="actu.html">Actualités</a></li>
+                    <li><a class="navCta" href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
 
     <section>
 
@@ -56,7 +61,7 @@
             </div>
 
             <div class="t2">
-                <h3>Bientôt le retour de la galette des rois</h3>
+                <h2>Bientôt le retour de la galette des rois</h2>
                 <p>
                     Dès le début du mois de janvier, notre incontournable galette à la frangipane fait son grand retour en boutique. Préparée avec un feuilletage pur beurre et une crème d'amande généreuse, elle saura régaler toute la famille pour l'Épiphanie.
                     Une petite surprise attend les plus gourmands : cette année, nous cachons dans nos galettes une collection exclusive de fèves illustrant les lieux emblématiques du Mans.
@@ -66,7 +71,7 @@
 
         <div class="p3">
             <div class="t3">
-                <h3>Nos horaires exceptionnels pour les fêtes</h3>
+                <h2>Nos horaires exceptionnels pour les fêtes</h2>
                 <p>
                     Pour vous accompagner au mieux durant vos préparatifs, nos deux boulangeries adaptent leurs horaires. Les 24 et 31 décembre, nous vous accueillerons en continu de 6h30 à 17h00 pour le retrait de vos pains spéciaux, viennoiseries et commandes de fêtes.
                     Attention : nos boutiques seront fermées les 25 décembre et 1er janvier afin que toute l'équipe puisse profiter d'un repos bien mérité. Toute la maison Marignier vous souhaite de merveilleuses fêtes !
@@ -95,7 +100,7 @@
             </address>
         </div>
 
-        <nav class="footer-right" aria-label="Pied de page">
+        <nav class="footer-right">
             <h2>Le site</h2>
             <ul>
                 <li><a href="produits.html">Nos produits</a></li>

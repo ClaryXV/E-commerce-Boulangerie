@@ -1,36 +1,59 @@
-/* =========================================================
-   Page Produits
-   Se charge APRÈS styles.css : il fournit déjà le fond,
-   les polices, les couleurs, le header, le footer et les
-   cartes de catégories (.cardMenu).
-   Les cartes du haut sont des liens d'ancre (#id) vers
-   chaque catégorie : le défilement doux vient de styles.css.
-   ========================================================= */
-
-/* la page commence plus haut que l'accueil */
+/* ------------------------------------------ CONTENEUR */
 #cardsMenu {
-    margin-top: 50px;
+    max-width: 1500px;
+    margin: 50px auto 0;
+    padding: 0 20px;
 }
 
 #cardsMenu > h1 {
     margin-bottom: 32px;
     font-size: 2rem;
+    font-weight: 800;
     text-align: center;
 }
 
 /* ------------------------------------------ CARTES DE CATÉGORIES */
 .contentMenu {
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: center;
+    gap: 40px;
     margin-bottom: 40px;
 }
 
-.cardMenu h2 {
-    transition: color 0.2s ease;
-    font-size: 16px;
-    font-weight: 700;
-   
+.cardMenu {
+    display: block;
+    flex: 0 1 250px;
+    min-width: 0;
 }
 
+.contentImage {
+    overflow: hidden; /* l'image ne dépasse pas lors du zoom */
+    height: 280px;
+    border-radius: 10px;
+    background-color: #EBD3CB;
+}
 
+.cardMenu img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+}
+
+.cardMenu:hover img {
+    transform: scale(1.06);
+}
+
+.cardMenu h2 {
+    margin-top: 12px;
+    font-family: "Manrope", sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    text-align: center;
+    letter-spacing: 0;
+    transition: color 0.2s ease;
+}
 
 .cardMenu:hover h2,
 .cardMenu:focus-visible h2 {
@@ -40,7 +63,7 @@
 /* ------------------------------------------ UNE CATÉGORIE */
 .categorie {
     margin-top: 80px;
-    scroll-margin-top: 30px; /* laisse un peu d'air en haut après le clic */
+    scroll-margin-top: 30px; /* un peu d'air en haut après le clic sur une ancre */
 }
 
 .enteteCategorie {
@@ -84,8 +107,7 @@
     gap: 28px;
 }
 
-/* ------------------------------------------ UN PRODUIT */
-/* 5 par ligne */
+/* ------------------------------------------ UN PRODUIT (5 par ligne) */
 .produit {
     flex: 0 0 calc((100% - 4 * 28px) / 5);
     min-width: 0;
@@ -132,41 +154,106 @@
 
 /* ------------------------------------------ TABLETTE */
 @media (max-width: 1000px) {
-    .categorie { margin-top: 64px; }
+    #cardsMenu {
+        margin-top: 36px;
+    }
 
-    .grille-categorie { gap: 22px; }
+    /* catégories : retour à la ligne autorisé */
+    .contentMenu {
+        flex-wrap: wrap;
+        gap: 40px 30px;
+    }
 
-    /* 3 par ligne */
-    .produit { flex-basis: calc((100% - 2 * 22px) / 3); }
+    .cardMenu {
+        flex: 0 0 220px;
+    }
+
+    .contentImage {
+        height: 240px;
+    }
+
+    .categorie {
+        margin-top: 64px;
+    }
+
+    /* produits : 3 par ligne */
+    .grille-categorie {
+        gap: 22px;
+    }
+
+    .produit {
+        flex-basis: calc((100% - 2 * 22px) / 3);
+    }
+
+    .produit img {
+        height: 160px;
+    }
 }
 
 /* ------------------------------------------ MOBILE */
 @media (max-width: 760px) {
-    .contentMenu { margin-bottom: 20px; }
+    #cardsMenu {
+        margin-top: 24px;
+        padding: 0 16px;
+    }
+
+    #cardsMenu > h1 {
+        margin-bottom: 24px;
+        font-size: 1.6rem;
+    }
 
     /* catégories : 2 par ligne */
-    .cardMenu { flex: 0 0 calc(50% - 15px); }
-    .contentImage { height: 180px; }
+    .contentMenu {
+        gap: 24px 16px;
+        margin-bottom: 20px;
+    }
 
-    .categorie { margin-top: 48px; }
+    .cardMenu {
+        flex: 0 0 calc((100% - 16px) / 2);
+    }
 
-    .enteteCategorie { margin-bottom: 20px; }
+    .contentImage {
+        height: 170px;
+    }
 
-    .grille-categorie { gap: 16px; }
+    .cardMenu h2 {
+        font-size: 15px;
+    }
+
+    /* en-tête de catégorie plus compact */
+    .categorie {
+        margin-top: 48px;
+    }
+
+    .enteteCategorie {
+        margin-bottom: 20px;
+        padding-bottom: 12px;
+    }
+
+    .retourHaut {
+        padding: 6px 14px;
+        font-size: 13px;
+    }
 
     /* produits : 2 par ligne */
-    .produit { flex-basis: calc((100% - 16px) / 2); }
-    .produit img { height: 130px; }
-    .produit .texte { padding: 12px 10px 16px; }
-    .produit .texte p { font-size: 14px; }
-}
+    .grille-categorie {
+        gap: 16px;
+    }
 
-/* ------------------------------------------ MOUVEMENT RÉDUIT */
-@media (prefers-reduced-motion: reduce) {
-    .produit,
-    .produit img,
-    .cardMenu h2,
-    .retourHaut {
-        transition: none;
+    .produit {
+        flex-basis: calc((100% - 16px) / 2);
+        border-radius: 16px;
+    }
+
+    .produit img {
+        height: 130px;
+    }
+
+    .produit .texte {
+        padding: 12px 10px 16px;
+    }
+
+    .produit .texte p {
+        font-size: 14px;
     }
 }
