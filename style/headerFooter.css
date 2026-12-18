@@ -265,7 +265,6 @@ footer address {
 
 /* ------------------------------------------ HEADER : MENU BURGER (≤ 1150px) */
 @media (max-width: 1150px) {
-    /* logo à gauche, burger à droite, menu en dessous */
     .headerContent {
         flex-wrap: wrap;
     }
@@ -316,7 +315,7 @@ footer address {
     }
 
     /* croix quand le menu est ouvert */
-    #menuToggle:checked + .burger span {
+    #menuToggle:checked + /*cherche une balise frere et non fils*/ .burger span { 
         background-color: transparent;
     }
 
@@ -423,21 +422,5 @@ footer address {
 
     .bottomFooter {
         margin-top: 40px;
-    }
-}
-
-/* ------------------------------------------ MOUVEMENT RÉDUIT */
-@media (prefers-reduced-motion: reduce) {
-    html {
-        scroll-behavior: auto;
-    }
-
-    .btn,
-    .burger span,
-    .burger span::before,
-    .burger span::after,
-    header nav a::after,
-    .footer-right a {
-        transition: none;
     }
 }
